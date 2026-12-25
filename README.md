@@ -22,6 +22,7 @@ Trình duyệt lưu tiến độ trên thiết bị của bạn. Trước khi ch
 
 ## Cập nhật phiên bản
 
+- **[v1.0.2](https://github.com/MarcusTr98/github-mastery/releases/tag/v1.0.2) · 25/12/2026** — giữ các mục hợp lệ khi bản lưu bị lỗi, tạo bản dự phòng và gộp thay đổi khi học trên nhiều tab. Xem [hướng dẫn cập nhật bản offline](RELEASE_NOTES.md#cập-nhật-bản-offline).
 - **[v1.0.1](https://github.com/MarcusTr98/github-mastery/releases/tag/v1.0.1) · 25/12/2026** — [Kho công thức](https://marcustr98.github.io/github-mastery/#5) chia thành 3 trang trên cả bản online và offline. Bạn có thể tìm theo chương, tên file hoặc đoạn mã.
 - **[v1.0.0](https://github.com/MarcusTr98/github-mastery/releases/tag/v1.0.0) · 25/12/2026** — bổ sung câu hỏi ba lựa chọn, cách tự kiểm tra và định dạng tiến độ v2. Xem [hướng dẫn chuyển tiến độ](RELEASE_NOTES.md).
 

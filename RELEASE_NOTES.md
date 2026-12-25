@@ -1,3 +1,28 @@
+# GitHub Mastery v1.0.2 · 25/12/2026
+
+Bản này giúp bảo vệ tiến độ khi bạn mở nhiều tab hoặc khi trình duyệt lưu dữ liệu không đầy đủ.
+
+**[Tải index.html để học offline](https://github.com/MarcusTr98/github-mastery/releases/download/v1.0.2/index.html)** · [Học online](https://marcustr98.github.io/github-mastery/)
+
+## Cập nhật bản offline
+
+1. Trong bản cũ, chọn **Cài đặt & bản in → Xuất tiến độ** và giữ file JSON.
+2. Đóng các tab đang mở bản cũ. Tải `index.html` ở trên rồi mở bằng trình duyệt.
+3. Kiểm tra các chương đã học và bài đã lưu. Nếu tiến độ chưa hiện, chọn **Nhập tiến độ** và mở file JSON ở bước 1. Thao tác nhập sẽ thay thế tiến độ hiện tại.
+
+## Bảo vệ tiến độ
+
+- Khi lần đầu đọc được tiến độ hiện có, ứng dụng giữ một bản sao trong trình duyệt. Vào **Cài đặt & bản in → Tải bản dự phòng v1.0.2** để lưu bản sao ra file.
+- Nếu một số trường bị lỗi, ứng dụng sao lưu dữ liệu gốc và giữ các trường hợp lệ. Nếu không đọc được bản lưu, ứng dụng cảnh báo và dừng tự động ghi đè.
+- Các tab dùng chung bộ nhớ trình duyệt sẽ gộp thay đổi ở những mục khác nhau. Ví dụ, bạn có thể lưu chương 1 ở tab A và chương 2 ở tab B mà vẫn giữ cả hai.
+- Định dạng tiến độ v2 được giữ nguyên. File JSON nhập vào và dữ liệu tải từ GitHub vẫn phải vượt qua kiểm tra đầy đủ.
+
+## Bảo mật
+
+Ứng dụng giới hạn kết nối dữ liệu tới GitHub API và kiểm tra mã JavaScript bằng CSP. Bạn vẫn có thể đọc bài, làm trắc nghiệm và in khi không có mạng. Đồng bộ GitHub và mở tài liệu bên ngoài cần Internet.
+
+---
+
 # GitHub Mastery v1.0.1 · 25/12/2026
 
 [Tải index.html để học offline](https://github.com/MarcusTr98/github-mastery/releases/download/v1.0.1/index.html) rồi mở bằng trình duyệt. Bản offline đã có cùng tính năng phân trang Kho công thức như [bản online](https://marcustr98.github.io/github-mastery/#5).

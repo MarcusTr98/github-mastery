@@ -724,6 +724,7 @@ function view(p) {
         (persist ? "" : "Trình duyệt đang chặn lưu trữ. ") +
         'Nếu không kết nối GitHub, bạn có thể xuất file JSON và nhập trên máy mới. Nhập sẽ thay thế tiến độ hiện tại.</p><div class="tools">' +
         btn("backup()", "Xuất tiến độ") +
+        previousBackup() +
         '<label class="btn" style="cursor:pointer;padding:6px 10px;font-size:14px">Nhập tiến độ<input hidden type="file" accept=".json" onchange="restore(this)"></label>' +
         btn("s.dark=!s.dark;save();chromeUI()", "Đổi sáng tối") +
         '</div><h2>In và đọc ngoại tuyến</h2><p>Chọn Lưu dưới dạng PDF trong hộp thoại in nếu thiết bị hỗ trợ. Nút máy in trên thanh trên cùng chỉ in trang đang đọc. Mở bản HTML bằng trình duyệt có JavaScript.</p><div class="tools">' +
@@ -754,10 +755,11 @@ function download(name, v, m) {
 function downloadBook() {
   let el = document.documentElement.cloneNode(true);
   for (let e of el.querySelectorAll(
-    "aside,header,article,#results,#toast,#paper",
+    "aside,header,article,#results,#toast,#paper,#storage-warning",
   ))
     e.innerHTML = "";
   el.querySelector("body").className = "";
+  el.querySelector("#storage-warning").hidden = true;
   el.querySelector("dialog").removeAttribute("open");
   download(
     "GitHub-Mastery.html",
@@ -847,7 +849,8 @@ function lookup(v) {
 function rememberPosition() {
   if (idx < 0 || !$(".lesson")) return;
   const part = Array.from($(".lesson").children).findIndex(el => el.getBoundingClientRect().bottom > 92);
-  if (part >= 0 && s.part !== part) {
+  if (part >= 0 && (s.part !== part || s.last !== idx)) {
+    s.last = idx;
     s.part = part;
     save();
   }
@@ -889,8 +892,8 @@ function render(keep = false) {
     idx = -1;
     route = "0";
   }
-  if (idx >= 0) {
-    if (!keep) s.part = Number.isInteger(+part) && +part >= 0 && +part < 100 ? +part : 0;
+  if (idx >= 0 && !keep) {
+    s.part = Number.isInteger(+part) && +part >= 0 && +part < 100 ? +part : 0;
     s.last = idx;
     save();
   }

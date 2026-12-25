@@ -101,10 +101,11 @@ const personal = (() => {
         if (!confirm("Thay tiến độ trên máy bằng bản của "+owner+" trên GitHub? Nếu cần giữ bản cũ, hủy và xuất JSON trước.")) return;
         s=state;
         base=remote.sha;
-        save();
+        const stored = await save(true);
         render(true);
-        status=persist ? "Đã tải tiến độ về máy." : "Chỉ giữ trong tab vì trình duyệt chặn lưu trữ.";
+        status=stored ? "Đã tải tiến độ về máy." : "Chỉ giữ trong tab vì trình duyệt chặn lưu trữ.";
       } else if (action==="push") {
+        if (blocked || pending) throw Error("Hãy kiểm tra bản lưu cục bộ trước khi đồng bộ.");
         if (base!==remote?.sha) throw Error("Bản trên GitHub đã thay đổi. Đã dừng ghi. Xuất JSON trên máy trước khi tải lại và đối chiếu.");
         const content=snapshot(s);
         if (remote && content===snapshot(state)) {

@@ -1,3 +1,19 @@
+# GitHub Mastery v1.0.1 · 25/12/2026
+
+[Tải index.html để học offline](https://github.com/MarcusTr98/github-mastery/releases/download/v1.0.1/index.html) rồi mở bằng trình duyệt. Bản offline đã có cùng tính năng phân trang Kho công thức như [bản online](https://marcustr98.github.io/github-mastery/#5).
+
+## Kho công thức
+
+- Duyệt 23 công thức trên 3 trang, mỗi trang tối đa 8 mục.
+- Tìm theo chương, tên file hoặc đoạn mã trên cả 3 trang. Ví dụ, nhập `matrix.yml` để tìm công thức kiểm thử ở chương 8.
+- Khi in Kho công thức, bạn nhận được tất cả kết quả khớp với bộ lọc, kể cả các mục ở trang khác.
+
+## Cập nhật từ v1.0.0
+
+Định dạng tiến độ v2 vẫn giữ nguyên. Hãy xuất tiến độ trong **Cài đặt & bản in** trước khi thay file cũ. Nếu mở file mới mà chưa thấy tiến độ, bạn có thể nhập lại bản JSON đã lưu.
+
+---
+
 # GitHub Mastery v1.0.0 · 25/12/2026
 
 Tải `index.html` và mở bằng trình duyệt để học ngoại tuyến. Bạn cần Internet khi đồng bộ hoặc mở tài liệu bên ngoài.

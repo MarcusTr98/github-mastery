@@ -409,10 +409,22 @@ const norm = (x) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replaceAll("đ", "d");
 const pageSize = 8;
+function recipe(i) {
+  const d = D[i];
+  return (
+    "<details><summary>" + n(i) + " · " + d[0] +
+    " <small> / " + F[i] + "</small></summary>" +
+    d[3] + code(i) + link("c" + i, "Đọc lời giải thích") +
+    "</details>"
+  );
+}
 function catalogRows(p, q = "", page = 1, all = false) {
-  const terms = p == 8,
+  const recipes = p == 5,
+    terms = p == 8,
     query = norm(q.trim());
-  const rows = terms
+  const rows = recipes
+    ? D.map((d, i) => [F[i], i, [n(i), d[3], d[4]].join(" ")])
+    : terms
     ? Object.keys(dict)
         .sort((a, b) => a.localeCompare(b, "vi"))
         .map((k) => [k, dict[k][1], dict[k][0]])
@@ -430,7 +442,7 @@ function catalogRows(p, q = "", page = 1, all = false) {
   const items = hits
     .slice(start, end)
     .map(([t, i, d, k]) =>
-      terms
+      recipes ? recipe(i) : terms
         ? "<details><summary>" +
           esc(t) +
           '</summary><div class="definition">' +
@@ -453,7 +465,7 @@ function catalogRows(p, q = "", page = 1, all = false) {
           ),
     )
     .join("");
-  const list = terms ? items : '<div class="box">' + items + "</div>";
+  const list = terms || recipes ? items : '<div class="box">' + items + "</div>";
   if (all) return list;
   const control = (j, label, aria) =>
     '<button aria-label="' +
@@ -479,7 +491,7 @@ function catalogRows(p, q = "", page = 1, all = false) {
     end +
     " / " +
     total +
-    (terms ? " thuật ngữ" : " ý tưởng") +
+    (recipes ? " công thức" : terms ? " thuật ngữ" : " ý tưởng") +
     " · Trang " +
     page +
     " / " +
@@ -511,6 +523,7 @@ function changePage(page, filtering = false) {
 function catalog(p) {
   if (B.classList.contains("all")) return catalogRows(p, "", 1, true);
   const label =
+    p == 5 ? "Tìm công thức, tên file hoặc đoạn mã" :
     p == 8 ? "Tìm thuật ngữ hoặc định nghĩa" : "Tìm ý tưởng hoặc chương";
   const q =
     new URLSearchParams(location.hash.split("?")[1]).get("q") || "";
@@ -634,20 +647,7 @@ function view(p) {
         h(
           "Mở từng mục để lấy mã. Đọc điều kiện trong chương trước khi chạy, nhất là lệnh tạo release và đẩy image.",
         ) +
-        D.map(
-          (d, i) =>
-            "<details><summary>" +
-            n(i) +
-            " · " +
-            d[0] +
-            " <small> / " +
-            F[i] +
-            "</small></summary>" +
-            d[3] +
-            code(i) +
-            link("c" + i, "Đọc lời giải thích") +
-            "</details>",
-        ).join("")
+        catalog(5)
       );
     case 6:
       return (

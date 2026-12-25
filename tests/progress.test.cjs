@@ -106,3 +106,19 @@ test('each chapter shows a valid review date on screen and in print', () => {
     assert.equal(new Date(date).toISOString().slice(0,10),date);
   assert.ok(run('D.every((d,i) => [true,false].every(print => chapter(i,print).includes(\'<time datetime="\' + d.reviewed + \'">\')))'));
 });
+
+test('recipe pages preserve chapter numbers, filtered links and print all matches', () => {
+  const {run} = app();
+  const rows = (page, query='', all=false) =>
+    run(`catalogRows(5,${JSON.stringify(query)},${page},${all})`);
+  const ids = html => [...html.matchAll(/onclick="copyCode\((\d+)\)"/g)].map(m=>Number(m[1]));
+  const pages = [1,2,3].map(i=>ids(rows(i)));
+  assert.deepEqual(pages.map(p=>p.length),[8,8,7]);
+  assert.deepEqual(pages.flat(),Array.from({length:23},(_,i)=>i));
+  assert.deepEqual(ids(rows(99)),pages[2]);
+  assert.deepEqual(ids(rows(2,'matrix.yml')),[7]);
+  assert.match(rows(1,'matrix.yml'), /href="#c7"/);
+  assert.deepEqual(ids(rows(1,'actions\/checkout@v7')),[6,7,8,13]);
+  assert.deepEqual(ids(rows(2,'',true)),pages.flat());
+  assert.match(rows(1,'__no_match__'),/Không tìm thấy/);
+});

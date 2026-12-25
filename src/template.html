@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="vi">
-  <meta charset="utf-8" /><meta
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src 'sha256-APP_HASH'; script-src-attr 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+  <meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>GitHub Mastery</title>
@@ -12,6 +14,7 @@
     <aside></aside>
     <header></header>
     <main>
+      <div id="storage-warning" class="warn noPrint" role="alert" hidden></div>
       <article></article>
       <footer class="byline">
         <section class="author" aria-label="Người biên soạn">

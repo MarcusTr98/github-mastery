@@ -46,3 +46,34 @@ Chạy `node --test tests/progress.test.cjs` để kiểm tra chuyển đổi, x
 - [x] [Workflow GitHub Actions của v1.0.0](https://github.com/MarcusTr98/github-mastery/actions/runs/51759980879) đã chạy thành công trên commit `e7b4b72`.
 - [x] Cập nhật README và viết [ghi chú phát hành](RELEASE_NOTES.md).
 - [x] Đã đẩy [tag v1.0.0](https://github.com/MarcusTr98/github-mastery/tree/v1.0.0) lên GitHub.
+
+## v1.0.2 · Bảo vệ tiến độ và gia cố bảo mật
+
+### Chuẩn bị
+
+- [ ] Xuất JSON dự phòng từ trình duyệt có tiến độ thật trước khi cập nhật.
+- [x] Lưu bản JSON dự phòng khi trình duyệt mở tiến độ hiện có lần đầu trên v1.0.2, cho phép tải từ Cài đặt.
+- [x] Tạo nhánh `fix/progress` từ `main`.
+
+### 1. Ngăn mất tiến độ
+
+- [x] Khi đọc bộ nhớ trình duyệt, bỏ riêng trường sai và giữ các trường hợp lệ.
+- [x] Tự sao lưu bản gốc trước khi phục hồi dữ liệu lỗi.
+- [x] Nếu dữ liệu hỏng hoàn toàn, cảnh báo và không tự ghi đè.
+- [x] Giữ kiểm tra nghiêm ngặt khi nhập JSON và đồng bộ GitHub.
+- [x] Lắng nghe `storage` và hợp nhất thay đổi giữa các tab, kể cả khi lưu gần đồng thời.
+- [x] Kiểm thử dữ liệu lỗi, bản sao dự phòng và nhiều tab.
+
+### 2. Bảo mật
+
+- [x] Thêm CSP trong `src/template.html`, giới hạn `connect-src` ở https://api.github.com.
+- [x] Thử nút onclick, đồng bộ, tải HTML và mở offline với CSP.
+- [x] Ghim checkout trong `.github/workflows/check.yml` bằng SHA đầy đủ.
+- [x] Kiểm tra và bật ruleset yêu cầu check đạt trước khi merge vào main.
+- [x] Kiểm tra và bật Secret Scanning và Push Protection.
+
+### 3. Tích hợp
+
+- [x] Sửa src, chạy `node scripts/build.mjs` và `node --test tests/progress.test.cjs`.
+- [ ] Mở PR và chờ CI thành công.
+- [ ] Merge vào main.

@@ -43,6 +43,6 @@ Chạy `node --test tests/progress.test.cjs` để kiểm tra chuyển đổi, x
 - [x] Đối chiếu đáp án đã lưu sau khi đổi thứ tự lựa chọn.
 - [x] Mở HTML offline và thử in.
 - [x] Chạy 4 nhóm kiểm thử, kiểm tra cú pháp, build lặp lại, kiểm tra 34 URL và 6 Actions cục bộ.
-- [ ] Chạy workflow trên GitHub Actions khi đưa bản mới lên GitHub.
+- [x] [Workflow GitHub Actions của v1.0.0](https://github.com/MarcusTr98/github-mastery/actions/runs/51759980879) đã chạy thành công trên commit `e7b4b72`.
 - [x] Cập nhật README và viết [ghi chú phát hành](RELEASE_NOTES.md).
-- [x] Gắn tag cục bộ `v1.0.0`.
+- [x] Đã đẩy [tag v1.0.0](https://github.com/MarcusTr98/github-mastery/tree/v1.0.0) lên GitHub.

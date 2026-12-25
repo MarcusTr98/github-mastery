@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>GitHub Mastery</title>
+  <style>
+/* STYLES */
+  </style>
+  <body>
+    <div id="shade" onclick="menu()"></div>
+    <aside></aside>
+    <header></header>
+    <main>
+      <article></article>
+      <footer class="byline">
+        <section class="author" aria-label="Người biên soạn">
+          <img
+            width="104"
+            height="104"
+            alt=""
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBARXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAkKADAAQAAAABAAAAkAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/+ICKElDQ19QUk9GSUxFAAEBAAACGGp4bCAEQAAAbW50clJHQiBYWVogB+MADAABAAAAAAAAYWNzcEFQUEwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y1qeGwgArn5AUBzOm/w/wP08PcKKwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALZGVzYwAAAQgAAABEY3BydAAAAUwAAAAkd3RwdAAAAXAAAAAUY2hhZAAAAYQAAAAsY2ljcAAAAbAAAAAMclhZWgAAAbwAAAAUZ1hZWgAAAdAAAAAUYlhZWgAAAeQAAAAUclRSQwAAAfgAAAAgZ1RSQwAAAfgAAAAgYlRSQwAAAfgAAAAgbWx1YwAAAAAAAAABAAAADGVuVVMAAAAmAAAAHABSAEcAQgBfAEQANgA1AF8AUwBSAEcAXwBSAGUAbABfAFMAUgBHAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAYAAAAcAEMAQwAwAABYWVogAAAAAAAA9tYAAQAAAADTLXNmMzIAAAAAAAEMQAAABd3///MqAAAHkgAA/ZD///uj///9owAAA9sAAMCBY2ljcAAAAAABDQABWFlaIAAAAAAAAG+fAAA49QAAA5BYWVogAAAAAAAAYpYAALeHAAAY21hZWiAAAAAAAAAkogAAD4UAALbWcGFyYQAAAAAAAwAAAAJmZgAA8qcAAA1ZAAAT0AAAClv/wAARCACQAJADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwACAgICAgIDAgIDBQMDAwUGBQUFBQYIBgYGBgYICggICAgICAoKCgoKCgoKDAwMDAwMDg4ODg4PDw8PDw8PDw8P/9sAQwECAgIEBAQHBAQHEAsJCxAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ/90ABAAJ/9oADAMBAAIRAxEAPwD8VFXJ4qZVIHNO24wOwqRRX3yVz4ecxAvtUwXBp6qKlVBXbCnZHFUqEYTIqYCnquatRxRBWluH8uOMFmOMkAeg71U5RjHmlsjGKlOSjHdkKQlvmPyqPetaPTyYlksl+1TE/KFAZM+jcg1yF3rOny3W+F5ZViOFBAERHrlcN/I12Nh4s063sJLfUba3lhkI2KZNwQ+vzEsP++hXwWZcS4ibcaCsvxPu8u4doQXNWd3+BrMLzTYPtOraVDNGV+7DBNhSf7zjGPqMiqdv4p8MpG0N1ZiEMPlyS236BuD+GD7CrVn4w0y0YS4ubK3A62t00sWD/sTCRRUeu3Vhrdg0tpPHcWxP3pYlYj2O0j81FePHG4i/vTf3s9WeGobxgvuRlzpY3AWazZXjf7rKcqfrnkGs9oCueOlcbbx3dnOYNLRmR8kquWXjncMgEfQ16ZZxRalYNPBMhZdpcEgMPzxX1+T50mnCvPXpc+SzbKHfnox9UjnSlMIBGK17izlgIE6FcjI4xkeoqg8WOTX1WjV1sfMtNOzKLR85FMxzz+NWyvftTGXmpaNFUKuO3Wm7ccVORimEfjWbRvGqf//Q/GFUJ+lShccClC54HFTgYFfpcKaR+dVKoqjH1qdUJIpI1JOetWgOMCtfJHK2IIhngVneI2a00gyhN3mErz04H881sBaq6yi3Gmm1kbCsTyexxnj3rzM/Ulg5uPlf0uejkU4vFRT8/vseRQobh1LHJ4JC16TpGgtDAL6WA3MJ4Z3UeVEDwCxYEE+gHPvXqXw6+Aura7pdpr9xGYrRnG/cMGQtkjZ/sqBye5NfoV4K/Z+8K3IsL7W7cXOnWIzFYgYjeT+/J649O9flNfMoRdlqfqmEyipU1eh8KeBPhH4h8Wxrc2Oky3mlseJVj8pT/wADYdP90cete56d+xxrl9Mt2IYbe2bkohcyNnqM85r9P/DeiWohjsooY4bZMLHFGoVEA7BRjoK9v03w5p9tCsojB44yBxxXmYjMK28Ue/RySilaTufldr37IX/CM+CL+LRolkuJ4WM0pyzIBztHoPX1+lfmVdw6n4R1CaJco9q5DEjsO4zjP+eK/qMutIiuLaeAplJkKEdiCMY+nNfi38Zfg4s1zq9itv5ctjNIsbEctGfX1waMsxftJSVTc5c6y1UlGVPY+MotSfVbTziNo3kL2yBjnHaoHj9uKfY6fcaTbPYXKsssUrhg3Xg4/pUr9DX7pkdN/VIJ9j8QzqV8VN/1sZrx5+tQNHgVosmOarvHnjGK7pU7bHBGVzOK/hUTL6cVcdCOtQsO1YtG8ZH/0fxsUYGamUE0xRU4FfqKPzGT1JYz2xVoLxk1Ci9xVkEVVJXZjUehIuAMEV1fgzw//wAJR4q0bQhF5pu7yFAmM7ssBjHvXKKAenFe2fAr7La/EXQtXFzsv9NvrSa0tvLL/a5FlH7rIIxnge+a5M+S+p1U+zOrJeb61Tt3Pvrxvoui/Do2vhq4uIrS0sFWBS52gsv3sevNeqeCfEXhfU7QJpWpQ3Plgbgp5I9ga+XPj34q8NTfEqG98QpcXGtSxIk1gIVjPnM5BEUblzt9WYg+wFZvw58beEPFGqRL4dttQ0xkkMbGSFQflZg6jjBICk7cg8cV+CYXC3p87vc/faeI5Eon6QWMlvbp9vjYCNELZz0x1FVv+GgfCVrH9gS3uLm6Q4AQBQT6Dd1rxzRT4p1/SDpVq8cCzSeT9qD42ruUEoDk7tuSMgc+mK8F8YXPjbwNqt4ngjwul/q9vIvEw3B0LhCVJI3uAS5ywyB15rtpcr21udFSpJeVj9AtH+LXh/WIlW9tp9Kll+554+U9slh05/CvHPjP4a0YquvF41vZwB5JdQ0qno6qeT9RxXL/AA4sfiz4pls7nxfpVjavKqGZUnXK7vvDyvnGF9Q1bHxI+HtnqHhn+yfE0EWo30cS7JjGMqDID+66lF+boK8es40at721t3PS9nKtSatfS5+Q3xasorHx3qdtGACGDNj+84DH+deZso69a/U346/st+APDPw11PW9BtLmfWIIJbwalLdM4P2VQ7weV93aY1baT82RnJFflrIxA9jX7vwlm1LE4VRpp+5o797fkfgnF+S1cFiW61rVPeVtdLta+ehVKL1PX0qKRQeOlWG+YcDANQuOeK+mkj5SLitim65BGKqMpXr1rQZec1WkTOT3rnnFLVG8Xc//0vxzQZ6VMo9OlMjx681IvXI61+oS7H5eWU6VIPamKeMEdKk6CtaS1uZVdiVB2BruPhzq7aD460LV1babe8hOemAzBSc9uDXDpjHSrMEzQyCZfvRkMPqORV4mkpwlB9U0ThqrhOM10dz9m/Ffw70/xP451LVdXY2N35zA7VUsucZB9c9zW3f+DfC+leH7hp7uaQxLkZ+Vc54AAwMk1zdt4rh8Xa3bawl5Lbm7s7aXMbABiyDLEYIOeOtQfEW8uLa/0WTR411BNPnM0yXMpcNIEIjIX7uEYhjgDJ+lfzjSw8lF6/I/qnD1KbhFuK23PUPAnha41/4e3dnA6o6MHSRchwVJIYNnAOfXqK6aDxJ4R8R3H2HU4LeTULIKJRIyo6tjnrjcM9COMflXmngTxn8QILR4mFlZfamZBMgM0YJOQTC21uM/3vxr0LxJ4Z13xNpseprc2z6/pib7a5gt/s8cmPmKyJufIYcHnjqKMPhKjvzbep1zxlGGsXqvI9j0C50Se1FvoMMTzwkfLDg4PYuy5Cr9a4zxfZGeeBXO448nJ79B/Oq3w6+JR1jRDby2wt7y3cxXKAAESr1BxV/xVfLbaVNrdyBsswZiOmRGNxH6VnjcHCycVqaUsfNpqVrHhv7RTyeGfgn42ubwNb2s8K29nC+d4e5bySzA9CwkOB1xya/EdxzgdK+0P2m/2qbb456JpHh3w7ptxpWm2zi5uRO6l5JlUqijaSCiAk5PJPbivi4mv2fgbJ62Ewr+sK0pO9uy2R/P3iRxDRxuMh9Xd4xja62bu2/zsQtlTg4qEjkk1YJ5xUJO49MV9o1c/P4ydyAjPFQuuBVk9ahYcHIrCd7HXB9D/9P8dFx1NTrjtVbOKnUjHFfqEkfl5eXGMAZowe9QxtgnJqY5K5FOErMiULomQjHFTLgYzUC/d461ICR712xscjdtD78+DHiO31zwxpbeYRdaYi2kmDzmI/Ln2ZCMe4r1b41aDrpgt9Y+HurGFHxNICgdmQkGSIMfunqA2Divzm8C+N9Q8F6mbqAGW1nAW4hzjeo6EHsy9Qfw6GvvHwX8QtP8R2Eb2dwLm0X5WU/6yPd2kTqPr0PYmvxniTJamDxE6qjenJ3T7X6P57H7hwpxDSxWHhRlK04qzXdLqj1D4ez+DLwWs0GkXLskcf2tLvWJTuk5DYRY068H73HIr2/XPBV54kga28MeX4c0mZIw81pLcfbFKYLC3mMuBvxg7kbAzg5Nc54E0DRJrbz0lWNSQcjnIr6cs4tKs9JiPmK67QQTyeK8X643HRH3k4UlFOzb85N/hoeT+EvD1toEl9vDGSeVW3OSzHaoUEk8k8cmqHxhe81LwNq2kafcpZz3VtLGs0m7y4967SzbQWwM84BNbWq+KLE3phtsSyrwAnOaq6noeo+IdEu9OiTff6pG1tAgGf3kw2oMfUgn2FeVVr8sk1q00Y3UoOD0TTPwz8beBPEfw+1gaH4mthBO8UdxE6EPFPBKMxyxOOGRh0PUHIIBBFcYVHWv3j/bE/ZPt9b+AuiaroKifxP8NtLSN3RTm9sol3XK465Vi0qf8CHevwlkhxyvI9a/obKsc8RRU5aS6+p/NWbZaqFeUY6x6ehRPOeKjbPbpVkqO9RsBXp2PLjBLUqMvPWoXq0VxnPeoSAeoqJROiEk9D//1PxwB7etSq2ODVcHFTfWv1Hc/Mposq2amEh6VXU8gVOg5znFRYhE6DHIqYccVPp9heandw2Gn28l1dXDBI4okLu7HoFVQSSfQCvvz4S/8E/PiT4tSHV/iddp4K0pwH8p1FxqDqeeIVIWP/to2R3WivmFHDx5q0rfm/kVQwFWvLlpRufAyozMqqCxY4AAyST2A7mvt39nv4GfErSZNR+IfiPw7cWOippdx9ne5XypJZWZCpSFsSMAobBK49K/ST4X/Aj4S/By1ik8G6Al9qXOdV1ErcXOR3X5dsY9kC/jXYXF1fT6lqJ1GVnWZE2Rscjbk5b6n9K+Az3i14iEsNRhaL0be/yR9rlHDSw8416stY62R8I6X4lubK3W70uQeS5B+U/K2ehx716Vo2v+JPEUYjur91gPBiT5eP51P45+EE2m/avFPhKNpNPYmS8s0GWt2PJmjUdY26sB905P3TxzfhbUjpaqVVZJWIChBuLlj8oAHJJ7ADrXwFXDTptQl/w5+n4XGwqR5o/8Me8aNp2n6Pb/AGmYhFGDk/eJ/mSa+xvhN4GltDF4s8Qw+XdshFpbsOYEccu4/wCejDjH8IyOpNecfCP4VXsclv4y8bxYvQA9rZNgrb9w8g6GT0HRfr0+n43lDYbIxX1GUZFy2rVVr0R8tnWf896NLbqzpVtYrrc9wAyFSpBAIKnqDntXxh8Vv2Gv2ffidDOY9C/4RjVHBcXmk4tzvbu0PML89coD719Uanq4trRLHPzTcv7ID/Wsywu7mNEkjJjySQc5x6da9KtiKlOfNTk0eRHD06sLTimfh78Uv+CaPxi8JCS7+Ht3a+NLNcny0Is7wD3ilbY3/AZCfavz/wDF3gbxd4D1N9F8aaNd6JfJ1hvIXhY47ruA3D3GRX9an9ryeXvnCknGdvBx1NY3iTQfBPxA0h9F8ZaLbazp83Hk3kKXCDPcZBKn3XBr08LxdWg7VY8y+5/5HlYvhWlLWk+V/ej+RR1PBzVZuOPSv3d+Mf8AwTH8A+JLe51j4Maq/h7UGyy2N0zXFgzf3VfmaH2zvA9BX5CfFf4E/FP4K6n/AGZ8R/D9xpJZisVwV8y1n94p1yjZHOM7vUCvscBnFDEr929ez3PksblVbDazjp3Wx//V/GwHoRUwPFVlNTK1fqET80miyh9a7jwF4H8S/EjxZpvgrwjaG91XVZRFDGOB6s7t0VEGWZjwACa4RDk/Wv1s/wCCdHgD7BoHir4s3Ma/a7o/2Rp7kfNGiASXEi/7xZFz/skV52bY76tQlVW/T1Z15bgvrFaNO9l19D7Y+Af7M/gX9njQVn063j1Xxa8Aa+1SRcuSeWjtwf8AVxDsBhm6sew+l7uyW9sIbyJspKuc9cAjNQ72mFvdt/y2t4y3vuXmrvgOX7ZpE1hJybZnT/vknFfn8cPOdT2lZ3bP0NShCHs6askeDwzPYxXFkwwEkcD2Ge1V9SjW+u7S8ib5WiaEgdMr8/58Guo8SaV/Z1/tbpJJuP8AwI81wOrwz6Nq1rJAxaya5UsB2VwVJ/8AHq7qmDhybHAsRJzsXBqqeFo5dauG2xWy7j6kngL/AMCJArE0XSfDHgn4hW3ijxNo9ujz5L3cMflxwyy8iSOIEqAudrMBu79c11V9ZaF4h0vUNKvWw1od8wbhXUL29hz+Ndtb+CYvEXhnTNNv0YeXbRB3f72dgz+NbUcC1TSe+6MKmKSk7bbM+hYvLmtY5rVxJDIFZHQghlbkEEdQat39zHZ2ZuJzgRqWOOp9MfXpXyj4W8Zal8KdZHg7xOzT+GZnItrgZZrMnGc+sZPUduo44r2TxrrBu44bGxlEkO0SF1OQ2R8uCO2D+tdKUpOz3MORRWmwkGqm5D3lzzNM3HcAdAB+FbRnby1DNhRXB2ELM0EZJBX5z7cV0sz7wu09TniuKvyRTluz1KPM7R2NeJzMwUnEaDLH2FV4NQHntIp77VH8qSf9xp/lqcPOMZ/l+tYOj7muZ5peFtULEdgx4/nXn1cO7xj1e51xqqzfRHrNkwzFsfEjfxDt659qz/GOl6H4v0i78JeItLtdZ0m5XZcW91EssUn/AAFsgEdiOQehFc/o19NBp/2k9ZMhP+BH+vX8K3LaVZIyEOSnHvXbDB8ruczqqWjP/9b8Z0YDrUy1URh1q0pIGMV+mU5dT86qxJwce+K/oW/Zs8PjwP8AArSPCky+XcW1mLmYdD512nntn6FyP+A1+Ffwl8JP46+JnhjwmimRdSv4ElA/54q2+Un2EasTX9CazRwNcmH5VurEsgXj57ckFR/wE18nxViNYUvV/oj6Hhmh8VR+h9B2wzo1hK3eCMf+OisPwZqX2LX9RtWOA0hYD2atTSZ01HwhBNEeUgjIOf8AZFeZyXxtdagv1G0yhlf3xzmvNqt3hJHuwd0z0Hx7Yi7kV4eoXI+ua8vM6CU22oQB1ByN3YjmvV1uF1W2BUgug7nqO9cfqWnI6sdue+e9epCCcU0eXWnabPJfF1oyQJd6S3Nyy28gHdZGA/rX13lYomRlMWwYGcc9u1fLd7Yvb6xpdoMmK5vLY469JFJr6N1WZLOEJM/mrcbQG7Lz2+uazi2psVVJxSPP7+CPWvE00EqK8NqPm3DI59auQyC8uXhUbY0bauOgUVSsDizvbzIWS8kfB9FWtnSIora3UqdzAeYxPf0pYjFWXKt2b4bDJvm6GtlbfcSPnzx7VPAzbDKB1PFZAkaefaOc8/rWncHyEt4CcFm5/GuSjQ15pHXUq68sS3rEzmCNCMMU6ehPIqhp8jSaTdt92S6kSP0xgc1Y1c72t8jJ4R/ZlHH51M8Xk6apjXPLsRjPIAHSqpUeas5DrVFGFu4+KcNNHZRfchGemDwOM+4FaGj3Ktey7HyWGD+Fcnod5Hd2l5f/AHWDlMeh9qPD1yya00LN8rg13Sj7tzlptc9ux//X/FmNueO/WrqkVkxvjmr0clfolOdmfCV4N7H33+wL4Rk1X4n6r4wki3xeH7BkjOM4nvT5S49/LElfqZ4rkNrZRahZN8sR3cdAcbWH4jtXzF+w34Pbwp8GofEzxZvPFF4957mC3PlRD8drN/wKvqv4hWn2e3k1LT8NaXy7mUdMkdx2INfB5pU9tWq1F0dl8v8Agn2GWUnSpQi93r9//APY/hlqkeoeHIbZfl3wqAPTgYrnvEVu9pLbMV+VWOc+5NcV8ItbaOwtBnI2bfxUkH+Veo+KDFeLhCPmIx9Tz/OtsPLnop9i5+7UaMq3kvbZC9o5KnnHoDW5p3iezlk/s3V4xE54DEYzz61T0tyluFZARjByMEEVd1DT7DV7XyHXZKOh7g9iK9GlJJaHnVFJyu0U/EGkhNW8P3CAOv22LaR3AbdXo95bm5idnXKqFCj3zk15jouoXVvf2/hjVstNbs88D/3kVDyPcV6LdXpgtRChDkxlie/IOKxlUtJtl+zvZI4tbVjbC3bhYwcDPrzWvBG0VuluvLn5f++RXOvE8Fos+4+dGzd+CFGa9Els4Y7iKMBjIY/M4OMsRz29awp78z3O5xtHlRmaUpNyXYcLhTTvEIkS6hcDIR1P4VuaHa2d3BJKjOp3E9uo7U2/sYr258tbgjHP3AcfqK61LTQ51BqV2Za3fmzSSy/cY8+2Oh/A1X1nU1tNDuL92BWLcSR06Z/pW/H4ajS3YtdN8w6hB/jXnvj7T207wNqhtnaQoqy4b0RxkfipNdtCmox03OGrWc526EWhvJY+E7Azf628kMso75bn9M1c0FzNqUtwn3RkD8KxdRuHXS7GCE9dyjPb3/Ktvw/CPI82GQeUBjcDn/JqKqtJR7G8G+Vy7n//2Q=="
+          />
+          <div>
+            <small>Người biên soạn</small><strong>Marcus Tran</strong>
+            <div class="role">
+              Tổng hợp kiến thức GitHub và thiết kế các bài thực hành.
+            </div>
+          </div>
+          <div class="contact">
+            <small>Liên hệ công việc</small>
+            <a href="tel:+84907640098"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 1C10 20 4 14 3 6Q2 3 4 3Z"
+                /></svg
+              >SĐT/Zalo · 0907.640.098</a
+            >
+            <a href="mailto:marcus.tran2202@gmail.com"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" /></svg
+              >marcus.tran2202@gmail.com</a
+            >
+          </div>
+        </section>
+      </footer>
+    </main>
+    <div id="paper"></div>
+    <dialog>
+      <div class="row spread">
+        <b>Tìm trong cẩm nang</b
+        ><button onclick="$('dialog').close()">Đóng</button>
+      </div>
+      <input
+        type="search"
+        placeholder="Thử “deploy”, “máy ảo”, “EXE”…"
+        oninput="lookup(this.value)"
+        aria-label="Từ khóa"
+      />
+      <div id="results"></div>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <script>
+/* SCRIPTS */
+    </script>
+  </body>
+</html>

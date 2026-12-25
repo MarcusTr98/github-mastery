@@ -1057,7 +1057,7 @@
     .sync input { width:100%; background:var(--bg); color:var(--ink); padding:12px; border:1px solid var(--line); border-radius:8px; font:inherit; margin:8px 0 12px }
       .sync [role=status] { color:var(--sub); margin:12px 0 0 }
       .sync button:disabled { opacity:.55; cursor:wait }
-    </style>
+  </style>
   <body>
     <div id="shade" onclick="menu()"></div>
     <aside></aside>
@@ -1125,23 +1125,27 @@
     </dialog>
     <div role="status" id="toast"></div>
     <script>
+      function reviewed(date, chapter) {
+        chapter.reviewed = date;
+        return chapter;
+      }
       const D = [
-          [
+          reviewed("2026-12-25", [
             "Git và repository",
             "Lưu phiên bản đầu tiên trên máy rồi đưa lên GitHub.",
             "Git ghi lịch sử ngay trên máy. GitHub lưu một bản từ xa để chia sẻ, xét duyệt và chạy tự động hóa. Trong thư mục làm việc, sửa file chưa làm thay đổi lịch sử. Vùng staging giống danh sách những thay đổi sẽ được đưa vào lần lưu kế tiếp. Commit chụp lại nội dung đã chọn cùng thông điệp và liên kết tới lịch sử trước đó.",
-            "Tạo thư mục mới, đặt một file README.md có dòng đầu là # HoaDon. Trên GitHub tạo repo trống tên hoa-don, bỏ chọn tạo README. Thay TEN bằng tài khoản của mình. Nếu Git hỏi danh tính, cấu hình user.name và user.email trước khi commit. Đăng nhập qua trình quản lý thông tin xác thực hoặc gh auth login. Tạo .gitignore trước khi chạy lệnh, mỗi dòng một mục: .env, dist/, __pycache__/.",
+            "Tạo thư mục mới, đặt một file README.md có dòng đầu là # HoaDon. Trên GitHub tạo repo trống tên hoa-don, bỏ chọn tạo README. Thay TEN bằng tài khoản của bạn. Nếu Git hỏi danh tính, cấu hình user.name và user.email trước khi commit. Đăng nhập qua trình quản lý thông tin xác thực hoặc gh auth login. Tạo .gitignore trước khi chạy lệnh, mỗi dòng một mục: .env, dist/, __pycache__/.",
             'git init -b main\ngit add README.md .gitignore\ngit diff --cached\ngit commit -m "Mô tả cách xuất hóa đơn"\ngit remote add origin https://github.com/TEN/hoa-don.git\ngit push -u origin main',
             "diff --cached cho thấy chính xác nội dung sắp lưu. origin là biệt danh cho URL. -u nối main cục bộ với nhánh trên GitHub để lần sau chỉ cần git push. Chạy git status và đối chiếu thông điệp commit với trang repo.",
             "Trước khi add, tạo .gitignore cho .env, dist/ và dữ liệu khách. Nếu file đã được theo dõi, thêm tên vào .gitignore không xóa lịch sử. Với repo đã có nội dung, dùng git clone thay vì khởi tạo lần hai.",
             "Lệnh nào lưu một mốc ngay cả khi mất mạng?",
-            "git commit",
-            "git push",
+            { id: "offline", choices: [["commit", "git commit"], ["stage", "git add"], ["push", "git push"]] },
+            "commit",
             "Commit ghi vào cơ sở dữ liệu Git tại máy. Push cần kết nối đến remote.",
             "get-started/using-git/pushing-commits-to-a-remote-repository",
             "Chạy git remote -v để kiểm tra địa chỉ trước khi push. Nếu gặp non-fast-forward, chạy git fetch origin rồi git log --oneline --left-right main...origin/main để xem hai bên khác nhau ở đâu trước khi tích hợp.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Nhánh và Pull Request",
             "Thử sửa lỗi mà không làm gián đoạn bản ổn định.",
             "Branch là tên trỏ đến một commit. Tạo nhánh mới rất nhẹ vì Git dùng chung lịch sử. Pull Request (PR) đề nghị đưa thay đổi từ nhánh nguồn sang nhánh đích. Người duyệt xem Files changed, trao đổi trên từng dòng rồi kiểm tra kết quả CI trước khi merge.",
@@ -1150,28 +1154,28 @@
             "--ff-only dừng nếu lịch sử đã phân kỳ. Sau push, chọn Compare & pull request. Squash and merge gom các commit nhỏ thành một mốc rõ nghĩa. Nếu hai người sửa cùng dòng, đọc cả hai phiên bản và chạy lại test sau khi xử lý xung đột.",
             "Đặt ruleset cho main yêu cầu các kiểm tra cần thiết. CODEOWNERS đề xuất người duyệt theo đường dẫn, cần bật quy tắc tương ứng để buộc duyệt. Nếu làm một mình, tránh tự khóa bằng yêu cầu người khác phê duyệt.",
             "Muốn đưa fix/csv vào main thì base là gì?",
+            { id: "base", choices: [["head", "Nhánh mặc định của một fork khác"], ["main", "main"], ["fix", "fix/csv"]] },
             "main",
-            "fix/csv",
             "Base là nơi nhận thay đổi. Head là nhánh chứa bản sửa.",
             "pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request",
             "Trong Files changed, chỉ nên thấy phần hướng dẫn vừa sửa. Nếu thấy nhiều file lạ, kiểm tra lại base và compare. Thử thêm một commit lên fix/csv và xem PR tự cập nhật.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Đọc lịch sử và phục hồi",
             "Tìm thay đổi gây lỗi và hoàn tác an toàn.",
             "Mỗi commit có mã định danh. Log cho biết thứ tự thay đổi, show mở một mốc, blame tìm lần sửa gần nhất của mỗi dòng. Blame có thể chỉ tới một lần định dạng lại file, nên cần đọc cả PR và lý do thay đổi.",
             "Sau khi merge, hướng dẫn nhập CSV bị sai. Trên nhánh mới tạo từ main đã cập nhật, tìm mã commit làm thay đổi README. Thay MA_COMMIT bằng mã của một commit thường, chẳng hạn một lần squash. Kiểm tra diff trước khi hoàn tác.",
-            "git switch main\ngit pull --ff-only\ngit log --oneline -8\ngit blame README.md\ngit show MA_COMMIT -- README.md\ngit switch -c fix/restore-guide\ngit revert MA_COMMIT\ngit log --oneline -2",
+            "git switch main\ngit pull --ff-only\ngit log --oneline -8\ngit blame README.md\ngit show MA_COMMIT -- README.md\ngit switch -c fix/restore-guide\ngit revert --no-edit MA_COMMIT\ngit log --oneline -2",
             "Revert tạo một commit đảo ngược. Push nhánh này và mở PR để mọi người thấy cả lỗi lẫn cách sửa. Với merge commit có nhiều cha, cần xác định đúng cha chính trước khi revert. Nếu xung đột, có thể dùng git revert --abort để quay lại trạng thái trước thao tác.",
             "Tránh force push trên nhánh dùng chung. Hoàn tác code không tự khôi phục dữ liệu đã xóa hoặc thay đổi ở máy khách. Với sự cố lộ khóa, thu hồi khóa trước.",
             "Thao tác nào giữ lại dấu vết sửa sai?",
-            "Xóa lịch sử chung",
-            "git revert",
+            { id: "undo", choices: [["erase", "Xóa lịch sử chung"], ["revert", "git revert"], ["amend", "Sửa lại commit đã chia sẻ bằng amend rồi force push"]] },
+            "revert",
             "Commit đảo ngược vẫn cho phép tra lại nguyên nhân.",
             "pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/reverting-a-pull-request",
             "Nút Revert trên PR đã merge tạo một PR mới. Với lệnh bên dưới, chọn commit thường chỉ sửa tài liệu vì git revert đảo cả commit, kể cả file khác. Chạy git diff main...HEAD trước khi push.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Tổ chức nhiều dự án",
             "Chọn template, fork, package hay submodule.",
             "Template sinh dự án độc lập từ bộ khung. Fork giữ liên hệ với dự án gốc để có thể gửi PR ngược lại. Package cho nhiều dự án dùng chung một thư viện theo phiên bản. Submodule ghi lại một commit cụ thể của repo khác trong cây thư mục hiện tại.",
@@ -1180,13 +1184,13 @@
             "Thay hai tên mẫu bằng URL và thư mục thực. Dòng cuối lấy đúng mốc mà repo cha đã ghi. Kiểm tra quyền đọc repo con trước khi đưa lên CI. Trong Settings của repo mẫu, bật Template repository rồi thử Use this template.",
             "Sửa template không tự cập nhật các dự án đã sinh. Git LFS lưu con trỏ trong Git và nội dung lớn ở kho riêng có hạn mức. Archive chuyển repo cũ sang chỉ đọc, không thay cho sao lưu.",
             "Năm app cần nhận bản vá cùng thư viện. Nên chọn gì?",
-            "Package có phiên bản",
-            "Copy từ template mỗi lần",
+            { id: "shared", choices: [["package", "Package có phiên bản"], ["fork", "Fork riêng rồi chép bản vá vào từng app"], ["template", "Copy từ template mỗi lần"]] },
+            "package",
             "Package cho phép nâng phiên bản và kiểm thử riêng từng ứng dụng.",
             "repositories/creating-and-managing-repositories/creating-a-repository-from-a-template",
             "Tạo repo từ template rồi mở Commits. Nhánh mặc định bắt đầu với một commit mới. Đoạn lệnh dưới dành cho repo có .gitmodules, kết quả trống là bình thường nếu không có submodule.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Issues và kế hoạch phát hành",
             "Biến phản hồi của khách thành công việc có tiêu chí nghiệm thu.",
             "Issue mô tả một vấn đề cần xử lý. Label giúp lọc theo loại và mức ưu tiên. Milestone gom các việc hướng tới một mốc phát hành. Projects có thể hiển thị công việc từ nhiều repo dưới dạng bảng, Kanban hoặc roadmap theo ngày.",
@@ -1195,13 +1199,13 @@
             "Khi PR được hợp nhất vào nhánh mặc định, từ khóa đóng issue có thể tự đóng việc. Nếu issue ở repo khác, dùng Fixes TEN/REPO#12 khi có quyền. Dùng bộ lọc is:issue is:open label:bug để tìm lỗi tồn.",
             "Issue trong repo công khai có thể được đọc bởi bất kỳ ai. Yêu cầu dữ liệu giả lập. Với lỗ hổng, dùng kênh báo cáo riêng tư nếu đã bật. Không đưa thông tin khách vào ảnh minh họa.",
             "Theo dõi một bản phát hành gồm nhiều lỗi bằng gì?",
-            "Một commit",
-            "Milestone",
+            { id: "release", choices: [["label", "Một nhãn chung cho mọi lỗi"], ["commit", "Một commit"], ["milestone", "Milestone"]] },
+            "milestone",
             "Milestone theo dõi số việc mở và đã đóng của cùng một mục tiêu.",
             "issues/using-labels-and-milestones-to-track-work/about-milestones",
             "Tạo milestone thử và gán hai issue đang mở. Đóng một issue rồi mở Milestones. Nếu chỉ có hai mục đó, tiến độ sẽ là 50%.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Tài liệu và cộng đồng",
             "Giúp khách tự tìm hướng dẫn trước khi cần hỗ trợ.",
             "README là trang vào của dự án. Wiki phù hợp cho bài viết nhiều trang khi được bật. Discussions dành cho hỏi đáp, bình chọn và đề xuất chưa rõ phạm vi. Khi một câu hỏi có cách tái hiện lỗi, tạo issue liên kết lại thảo luận để theo dõi tiến độ.",
@@ -1210,60 +1214,60 @@
             "Tạo docs/csv.md, thử liên kết từ trang repo. Để dẫn đến đúng một dòng của bản cũ, mở file, nhấn y rồi chọn số dòng và sao chép URL. Dùng Watch để chọn loại thông báo, Stars và Lists để lưu dự án cần tham khảo.",
             "Secret Gist chỉ ẩn khỏi danh sách công khai. Người có đường dẫn vẫn xem được. Khi cần cho khách xem hướng dẫn, thử bằng cửa sổ chưa đăng nhập để phát hiện liên kết trỏ về repo private.",
             "Nên đặt câu hỏi bình chọn tính năng ở đâu?",
-            "Discussions",
-            "Trong file chứa token",
+            { id: "vote", choices: [["discussions", "Discussions"], ["secret", "Trong file chứa token"], ["wiki", "Trang Wiki chỉ cho phép đọc"]] },
+            "discussions",
             "Thảo luận thích hợp khi ý tưởng chưa trở thành đầu việc cụ thể.",
             "repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
             "Từ README ở gốc, bấm liên kết sang docs/csv.md trên nhánh thử. Nếu lỗi, kiểm tra chữ hoa và chữ thường, rồi chạy git ls-files docs/csv.md để biết file đã được Git theo dõi chưa.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Actions và CI",
             "Tạo bài kiểm tra tự chạy mỗi khi có thay đổi.",
             "Workflow là file YAML trong .github/workflows/. on chọn sự kiện, jobs nhóm công việc, runs-on chọn máy, steps chạy theo thứ tự trong một job. uses gọi action có sẵn, run chạy lệnh shell. CI là quá trình tích hợp thay đổi thường xuyên và kiểm tra tự động.",
             "Lưu mẫu thành .github/workflows/ci.yml trong repo đã có README.md. Dòng đầu của README phải là tiêu đề Markdown bắt đầu bằng dấu # và khoảng trắng. Tạo PR bỏ dấu # để xem kiểm tra thất bại, sau đó sửa lại ngay trong PR.",
-            "name: Kiem tra README\non:\n  push:\n    branches: [main]\n  pull_request:\npermissions:\n  contents: read\njobs:\n  docs:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - name: Kiem tra tieu de\n        run: head -n 1 README.md | grep -q '^# '",
+            "name: Kiem tra README\non:\n  push:\n    branches: [main]\n  pull_request:\npermissions:\n  contents: read\njobs:\n  docs:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - name: Kiem tra tieu de\n        run: head -n 1 README.md | grep -q '^# '",
             "Checkout đưa code về runner. grep trả mã khác 0 nếu không khớp, khiến bước kiểm tra thất bại. Mở Actions, chọn lần chạy rồi mở job docs. Muốn chặn merge, thêm check này vào ruleset yêu cầu thành công.",
             "Push lên main và PR đều chạy kiểm tra. Ví dụ dùng tag lớn để dễ đọc, khi vận hành nên ghim action bằng SHA đầy đủ đã kiểm tra.",
-            "Một check đỏ tự chặn merge trong mọi repo không?",
-            "Luôn chặn",
-            "Cần quy tắc bắt buộc",
+            "Một PR có check đỏ. Khi nào check đó chặn merge vào main?",
+            { id: "checks", choices: [["always", "Luôn chặn theo mặc định"], ["notify", "Bật thông báo email cho lần chạy lỗi"], ["rule", "Khi quy tắc của main bắt buộc check đó đạt"]] },
+            "rule",
             "Trạng thái kiểm tra và chính sách cho phép merge là hai cơ chế riêng.",
             "repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
             "Khi tự học, xem kết quả ở Checks trước khi merge. Trên GitHub Free, dùng repo public với dữ liệu giả nếu cần thử bảo vệ nhánh. Chọn tên job duy nhất để tránh nhầm check giữa các workflow.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Runner và ma trận kiểm thử",
             "Kiểm tra Python trên Windows, macOS và Linux.",
-            "Runner là máy thực thi một job. Với runner tiêu chuẩn trên GitHub, anh thường được cấp một máy ảo mới cho từng job. Các job trên máy hosted thông thường có hệ thống file riêng. Matrix nhân các trục cấu hình thành nhiều job. Ba hệ điều hành và hai phiên bản Python cho sáu tổ hợp, có thể xếp hàng khi hết suất chạy đồng thời.",
+            "Runner là máy thực thi một job. Với runner tiêu chuẩn trên GitHub, bạn thường được cấp một máy ảo mới cho từng job. Các job trên máy hosted thông thường có hệ thống file riêng. Matrix nhân các trục cấu hình thành nhiều job. Ba hệ điều hành và hai phiên bản Python cho sáu tổ hợp, có thể xếp hàng khi hết suất chạy đồng thời.",
             "Dùng mẫu tests/test_csv.py để kiểm tra tên tiếng Việt có dấu phẩy. Với ứng dụng có dependencies, cài từ file phiên bản đã khóa trước bước chạy test.",
-            "name: Matrix\non: workflow_dispatch\npermissions: {contents: read}\njobs:\n  test:\n    strategy:\n      fail-fast: false\n      max-parallel: 2\n      matrix:\n        os: [ubuntu-latest, windows-latest, macos-latest]\n        py: ['3.11', '3.12']\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@v6\n      - uses: actions/setup-python@v6\n        with:\n          python-version: ${{ matrix.py }}\n      - run: python -m unittest discover -s tests -v",
-            "Đưa file lên nhánh mặc định rồi chọn Actions, Matrix, Run workflow. fail-fast đặt false giúp các tổ hợp khác chạy tiếp khi một tổ hợp lỗi. Kiểm tra có test thực sự được phát hiện, vì 0 test cũng có thể trả về thành công.",
+            "name: Matrix\non: workflow_dispatch\npermissions: {contents: read}\njobs:\n  test:\n    strategy:\n      fail-fast: false\n      max-parallel: 2\n      matrix:\n        os: [ubuntu-latest, windows-latest, macos-latest]\n        py: ['3.11', '3.12']\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-python@v7\n        with:\n          python-version: ${{ matrix.py }}\n      - run: python -m unittest discover -s tests -v",
+            "Đưa file lên nhánh mặc định rồi chọn Actions, Matrix, Run workflow. fail-fast đặt false giúp các tổ hợp khác chạy tiếp khi một tổ hợp lỗi. Nếu thư mục tests tồn tại nhưng unittest discover không tìm thấy test nào, Python 3.11 trả mã 0 (job thành công), còn Python 3.12 trả mã 5 (job thất bại). Hãy kiểm tra số test trong log của từng job.",
             "max-parallel chỉ giới hạn số job cùng lúc. Tổng phút vẫn có thể cao. Runner tự quản cần cập nhật, cách ly và dọn dữ liệu. Không cấp quyền chạy mã từ PR lạ trên máy cá nhân hay máy có quyền vào mạng nội bộ.",
             "Ba hệ điều hành nhân hai Python tạo mấy job?",
-            "6",
-            "2",
+            { id: "matrix", choices: [["three", "3"], ["six", "6"], ["two", "2"]] },
+            "six",
             "Giới hạn song song bằng hai chỉ thay đổi số job chạy cùng lúc.",
             "actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations",
             "Tạo file mẫu bên dưới, chạy python -m unittest discover -s tests -v tại gốc rồi commit cả test và .github/workflows/matrix.yml. Mỗi job phải báo Ran 1 test và OK nếu chỉ có test mẫu.",
             "tests/test_csv.py",
             'import csv\nimport io\nimport unittest\n\nclass TestCSV(unittest.TestCase):\n    def test_roundtrip(self):\n        buf = io.StringIO(newline="")\n        csv.writer(buf).writerow(["Đà Nẵng, Việt Nam", 125000])\n        buf.seek(0)\n        self.assertEqual(next(csv.reader(buf)), ["Đà Nẵng, Việt Nam", "125000"])',
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Build EXE trên Windows",
             "Dùng máy Windows của GitHub để đóng gói từ máy Mac.",
             "Build tạo sản phẩm từ mã nguồn. Artifact là file của lần chạy để kiểm thử hoặc chuyển giữa các job. Cache giữ lại dữ liệu có thể tái tạo như gói tải về. Release là kênh phân phối phiên bản cho khách. Mỗi loại có vòng đời riêng.",
             'Tạo main.py chỉ chứa print("HoaDon 1.0"). Lưu công thức thành .github/workflows/windows.yml trên nhánh mặc định. Chạy thủ công từ Actions. Khi thành công, tải gói HoaDon-Windows ở cuối trang lần chạy, giải nén và mở EXE từ PowerShell.',
-            "name: Windows\non: workflow_dispatch\npermissions: {contents: read}\njobs:\n  build:\n    runs-on: windows-latest\n    steps:\n      - uses: actions/checkout@v6\n      - uses: actions/setup-python@v6\n        with:\n          python-version: '3.12'\n      - run: python -m pip install pyinstaller\n      - run: python -m PyInstaller --onefile --name HoaDon main.py\n      - run: .\\dist\\HoaDon.exe\n      - uses: actions/upload-artifact@v4\n        with:\n          name: HoaDon-Windows\n          path: dist/HoaDon.exe\n          if-no-files-found: error\n          retention-days: 7",
+            "name: Windows\non: workflow_dispatch\npermissions: {contents: read}\njobs:\n  build:\n    runs-on: windows-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-python@v7\n        with:\n          python-version: '3.12'\n      - run: python -m pip install pyinstaller\n      - run: python -m PyInstaller --onefile --name HoaDon main.py\n      - run: .\\dist\\HoaDon.exe\n      - uses: actions/upload-artifact@v7\n        with:\n          name: HoaDon-Windows\n          path: dist/HoaDon.exe\n          if-no-files-found: error\n          retention-days: 7",
             "--onefile tạo file chạy độc lập, chưa phải trình cài đặt MSI. Bước chạy thử phải in ra HoaDon 1.0. Với app giao diện, thêm chế độ --version có thể tự thoát. Với app thật, khóa phiên bản PyInstaller và các thư viện sau khi kiểm chứng.",
             "Build trên hệ điều hành đích. Kiểm thử trên máy sạch cả tài nguyên, font và đường dẫn. Chỉ tải lên file đã chọn. EXE có thể bị phân tích ngược và vẫn cần ký số nếu phân phối cho khách.",
             "Dùng gì để chuyển EXE từ job build sang job test?",
-            "Cache pip",
-            "Artifact",
+            { id: "binary", choices: [["cache", "Cache pip"], ["artifact", "Artifact"], ["output", "Biến đầu ra chỉ chứa đường dẫn EXE"]] },
+            "artifact",
             "Upload và download artifact chuyển đúng file vừa build giữa các máy.",
             "actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow",
             "Nếu dùng Mac, đọc kết quả chạy EXE trong log Windows. Tải artifact khi còn hạn, giải nén và đặt HoaDon.exe vào dist/ trước khi làm chương 11. Bản thử in 1.0 nên cần build lại với số phiên bản đúng trước khi phát hành.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Lịch chạy và workflow dùng chung",
             "Tự tạo báo cáo cả khi máy cá nhân đang tắt.",
             "schedule chạy workflow ở nhánh mặc định. Với cron UTC, năm trường lần lượt là phút, giờ, ngày trong tháng, tháng và thứ. workflow_dispatch thêm nút chạy thủ công. workflow_call mở giao diện để workflow khác gọi lại, truyền input và secret đã định nghĩa.",
@@ -1272,13 +1276,13 @@
             "Chạy thử bằng tay rồi xem Summary. Muốn chia sẻ giữa nhiều app, thêm workflow_call dưới on và gọi từ jobs.report.uses bằng TEN/kho/.github/workflows/report.yml@REF đã kiểm tra. Composite action phù hợp khi chỉ muốn gom vài bước trong cùng job.",
             "Lịch có thể trễ, bị bỏ qua hoặc bị tắt khi repo public lâu không hoạt động. Tránh dùng cho cảnh báo khẩn cấp. concurrency có thể hủy build cũ, nhưng không nên ngắt giữa chừng một lần di chuyển dữ liệu.",
             "Muốn nút chạy bằng tay thì khai báo gì?",
-            "workflow_dispatch",
-            "workflow_call",
+            { id: "manual", choices: [["dispatch", "workflow_dispatch"], ["schedule", "schedule"], ["call", "workflow_call"]] },
+            "dispatch",
             "dispatch cho phép người đủ quyền chọn chạy. call dùng cho workflow khác.",
             "actions/reference/workflows-and-actions/events-that-trigger-workflows",
             "Đặt .github/workflows/report.yml trên nhánh mặc định để có thể chạy thủ công với quyền ghi. Lịch mẫu chạy từ thứ Hai đến thứ Sáu. Tạo một issue thử rồi kiểm tra tiêu đề trong Summary.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Tags và Releases",
             "Gắn phiên bản với đúng mã nguồn và file đã thử.",
             "Tag đặt tên cho một mốc Git. Release bổ sung ghi chú và file tải về cho tag đó. Với SemVer, 1.2.1 sửa lỗi tương thích, 1.3.0 thêm tính năng tương thích, 2.0.0 thay đổi giao diện công khai gây mất tương thích. Dùng v1.3.0-beta.1 cho bản thử.",
@@ -1287,13 +1291,13 @@
             "Draft cho phép duyệt, pre-release dành cho thử nghiệm. Giữ tên asset ổn định để dùng /releases/latest/download/HoaDon.exe sau tên repo. Kiểm tra mục Latest và thử tải ở chế độ chưa đăng nhập nếu định phát hành công khai.",
             "GitHub tự gắn ZIP và TAR của repo tại tag. Với repo private, khách ngoài không đọc được. Nếu bật immutable releases, chuẩn bị đầy đủ asset trong draft trước khi công bố. Sửa sai bằng bản vá mới.",
             "Tag tự chứa sẵn bộ cài EXE không?",
-            "Không, cần đính kèm asset",
-            "Có, mọi file trong máy đều được gắn",
+            { id: "tag", choices: [["build", "Có, GitHub tự build khi tạo tag"], ["asset", "Không, cần đính kèm asset"], ["all", "Có, mọi file trong máy đều được gắn"]] },
+            "asset",
             "Tag tham chiếu lịch sử Git. File build nằm ngoài Git cần được tải lên riêng.",
             "repositories/releasing-projects-on-github/about-releases",
-            "Kiểm tra git status và git log -1 trước khi gắn tag. Lệnh push công khai tag ngay nếu repo public, dù release còn là nháp. Chạy gh release list để tìm bản nháp của mình.",
-          ],
-          [
+            "Kiểm tra git status và git log -1 trước khi gắn tag. Lệnh push công khai tag ngay nếu repo public, dù release còn là nháp. Chạy gh release list để tìm bản nháp của bạn.",
+          ]),
+          reviewed("2026-12-25", [
             "Mã nguồn riêng, bản tải công khai",
             "Tách quyền đọc code khỏi quyền tải bộ cài.",
             "Dùng repo private hoa-don-src cho code và workflow. Repo public hoa-don-downloads chỉ giữ README, hướng dẫn và tài sản công khai. Hai repo có lịch sử riêng, tag ở repo tải về chỉ tới commit tài liệu. Ghi mã commit nguồn và checksum trong hồ sơ build nội bộ để truy vết.",
@@ -1302,43 +1306,43 @@
             "Token mặc định chỉ phục vụ repo nơi workflow chạy. Khi dùng thường xuyên, ưu tiên token cài đặt GitHub App chỉ được cấp cho repo đích. Tốt hơn nữa, tách job phát hành dùng runner mới, tải artifact đã duyệt, không thực thi EXE trong job có quyền ghi. Kiểm tra tab Releases của repo đích và hai file Source code trước khi publish.",
             "Không mirror hoặc push lịch sử private. Soát nội dung ZIP, file .env, source map, log và đường dẫn nội bộ. Không nhúng token vào app. Bất kỳ ai cũng tải được bản public, nên bản trả phí cần cơ chế cấp quyền riêng.",
             "Hai file Source code tự sinh lấy từ đâu?",
-            "Repo private đã build",
-            "Repo chứa release",
+            { id: "source", choices: [["private", "Repo private đã build"], ["release", "Repo chứa release"], ["runner", "Thư mục làm việc trên runner"]] },
+            "release",
             "GitHub tạo chúng từ commit ứng với tag ở repo đích.",
             "actions/concepts/security/github_token",
             "GitHub Free không có environment secrets cho repo private. Để học mà không cấp token, tải artifact chương 9 về máy, kiểm tra nội dung rồi tạo draft thủ công tại repo tải về. Chỉ đính kèm EXE mẫu.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Cập nhật ứng dụng an toàn",
             "Đọc phiên bản mới nhất bằng REST API.",
             "Ứng dụng hỏi endpoint latest của repo phát hành, lấy tag_name và tìm asset theo tên chính xác. Dùng thư viện hiểu SemVer để so sánh, vì chuỗi 1.10.0 có thể bị xếp trước 1.9.0 nếu so từng ký tự. Giữ kênh beta tách khỏi kênh ổn định.",
-            "Ví dụ Python chỉ đọc thông tin từ dự án công khai của GitHub CLI. Chạy bằng Python 3. Đổi cli/cli thành repo tải về của mình và chọn tên HoaDon.exe khi xây trình cập nhật. Mẫu không tự tải hay chạy chương trình.",
+            "Ví dụ Python chỉ đọc thông tin từ dự án công khai của GitHub CLI. Chạy bằng Python 3. Đổi cli/cli thành repo tải về của bạn và chọn tên HoaDon.exe khi xây trình cập nhật. Mẫu không tự tải hay chạy chương trình.",
             'import json, urllib.request\nurl = "https://api.github.com/repos/cli/cli/releases/latest"\nreq = urllib.request.Request(url, headers={"User-Agent":"HoaDon-demo"})\nwith urllib.request.urlopen(req, timeout=10) as r:\n    data = json.load(r)\nprint(data["tag_name"])\nfor f in data["assets"]:\n    print(f["name"], f["browser_download_url"])',
             "Thử ba trường hợp gồm đang ở phiên bản mới nhất, mất mạng và thiếu đúng asset. Luôn để khách tiếp tục dùng bản hiện tại. Ứng dụng thật cần timeout, lưu cache, giới hạn lần thử lại, tải vào file tạm, xác minh chữ ký từ nhà phát hành đáng tin cậy rồi mới cho phép cài.",
             "Checksum kiểm tra tính toàn vẹn khi có giá trị tham chiếu tin cậy. Kẻ sửa được cả file lẫn checksum có thể thay cả hai. Xác minh chữ ký bằng danh tính đã biết, sao lưu dữ liệu và chuẩn bị phục hồi nếu cài đặt lỗi.",
             "So 1.10.0 và 1.9.0 bằng cách nào?",
-            "So từng thành phần số theo SemVer",
-            "So chữ từ trái sang phải",
+            { id: "semver", choices: [["numeric", "So từng thành phần số theo SemVer"], ["date", "So ngày tải file về máy"], ["text", "So chữ từ trái sang phải"]] },
+            "numeric",
             "10 lớn hơn 9 ở vị trí minor. Cần xử lý cả nhãn thử nghiệm.",
             "rest/releases/releases",
             "Thử thay cli/cli bằng repo mới chỉ có draft hoặc pre-release. Endpoint latest không trả hai loại này. Mã 404 cũng có thể do sai tên hoặc thiếu quyền đọc.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "GitHub Pages và tên miền",
             "Đưa chính cuốn sách này lên web bằng hai cách.",
             "Pages phục vụ HTML, CSS, JavaScript và tài nguyên tĩnh. Với repo dự án, URL thường là https://TEN.github.io/REPO/. Dùng đường dẫn tương đối để tránh mất tài nguyên dưới thư mục con. Backend và database phải đặt ở dịch vụ khác.",
             "Cách nhanh là đổi tên một bản sao thành index.html, đặt ở gốc nhánh main. Trong Settings, Pages chọn Deploy from a branch, main, /(root) và Save. Cách dùng YAML dưới đây là phương án khác. Chọn GitHub Actions ở Pages, đặt index.html trong site/ và lưu workflow thành .github/workflows/pages.yml.",
-            "name: Pages\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\npermissions:\n  contents: read\n  pages: write\n  id-token: write\nconcurrency:\n  group: pages\n  cancel-in-progress: false\njobs:\n  publish:\n    runs-on: ubuntu-latest\n    environment:\n      name: github-pages\n      url: ${{ steps.live.outputs.page_url }}\n    steps:\n      - uses: actions/checkout@v6\n      - uses: actions/configure-pages@v5\n      - uses: actions/upload-pages-artifact@v4\n        with:\n          path: site\n      - id: live\n        uses: actions/deploy-pages@v4",
+            "name: Pages\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\npermissions:\n  contents: read\n  pages: write\n  id-token: write\nconcurrency:\n  group: pages\n  cancel-in-progress: false\njobs:\n  publish:\n    runs-on: ubuntu-latest\n    environment:\n      name: github-pages\n      url: ${{ steps.live.outputs.page_url }}\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/configure-pages@v6\n      - uses: actions/upload-pages-artifact@v5\n        with:\n          path: site\n      - id: live\n        uses: actions/deploy-pages@v5",
             "Upload đưa riêng thư mục site vào gói Pages. Deploy xuất bản gói và trả URL. Nếu gặp 404, kiểm tra chữ thường index.html ở gốc gói, trạng thái Actions và URL dự án. Với Vite, cấu hình base đúng thư mục, chạy npm ci và npm run build rồi upload dist thay cho site.",
             "Xem giới hạn Pages trước khi dùng cho kinh doanh. Không đặt khóa riêng trong JavaScript. Với tên miền riêng, xác minh quyền sở hữu, cấu hình DNS theo loại miền ở Pages rồi bật Enforce HTTPS khi chứng chỉ sẵn sàng.",
             "Nếu index.html nằm trong site/ của repo thì workflow trên upload gì?",
-            "Toàn bộ repo",
-            "Thư mục site",
+            { id: "pages", choices: [["root", "Chỉ index.html ở gốc repo"], ["repo", "Toàn bộ repo"], ["site", "Thư mục site"]] },
+            "site",
             "Chỉ thư mục chỉ định được đưa vào gói website.",
             "pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages",
             "Với chính cẩm nang này, dùng main và /(root), bỏ qua YAML bên dưới. Thử mở URL dự án kèm #c13 rồi tải lại. Nếu vẫn hiện chương 14 thì liên kết trực tiếp hoạt động.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "CD và môi trường triển khai",
             "Đưa thay đổi qua staging rồi mới tới production.",
             "Continuous delivery giữ phiên bản đã kiểm thử trong trạng thái sẵn sàng phát hành, có thể chờ duyệt. Continuous deployment tự đưa thay đổi đạt điều kiện lên production. Staging là nơi thử gần giống môi trường thật. Dùng một artifact đã kiểm nghiệm cho cả hai để tránh build ra hai sản phẩm khác nhau.",
@@ -1347,13 +1351,13 @@
             "needs yêu cầu preview thành công. environment kích hoạt quy tắc đã cài đặt, chỉ đặt tên không tự tạo người duyệt. Khi triển khai thật, kiểm tra endpoint sức khỏe sau deploy, ghi nhận digest và giữ bản trước để rollback.",
             "Chỉ cấp secret production cho job thật sự cần. OIDC cho phép cloud cấp quyền tạm thời sau khi kiểm tra repo, nhánh hoặc môi trường. Phải cấu hình cả quan hệ tin cậy bên cloud. Rollback ứng dụng không tự đảo migration.",
             "Dòng nào tạo phụ thuộc giữa hai job?",
-            "needs: preview",
-            "runs-on: ubuntu-latest",
+            { id: "jobs", choices: [["needs", "needs: preview"], ["runner", "runs-on: ubuntu-latest"], ["env", "environment: production"]] },
+            "needs",
             "needs mô tả thứ tự. runs-on chọn máy.",
             "actions/reference/workflows-and-actions/deployments-and-environments",
             "Trên GitHub Free, Pro và Team, required reviewers chỉ áp dụng cho repo public. Nếu tự học một mình, chạy thử không đặt người duyệt. Muốn thử chờ duyệt, cần có người đủ quyền phê duyệt khi bật chặn tự duyệt.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Packages, Docker và GHCR",
             "Đóng gói thư viện và môi trường chạy backend.",
             "Package chia sẻ thư viện theo phiên bản cho lập trình viên. GitHub Packages hỗ trợ các hệ như npm, NuGet, Maven, Gradle và RubyGems. Container Registry ở ghcr.io lưu image chứa ứng dụng cùng môi trường chạy. Container là phiên bản đang chạy của image.",
@@ -1362,28 +1366,28 @@
             "Trên VPS đã có quyền đọc image, đổi trường image trong compose.yaml rồi chạy docker compose pull và docker compose up -d. Xem docker compose ps và log. Tag có thể trỏ sang nội dung mới, nên dùng digest sha256 để xác định bản chính xác.",
             "Thêm .env, .git và dữ liệu cá nhân vào .dockerignore. Bí mật từng được COPY có thể còn trong layer cũ. Kiểm tra visibility của package độc lập với repo và chi phí lưu trữ.",
             "Muốn triển khai lại đúng từng byte của image, nên lưu gì?",
-            "Tag latest",
-            "Digest",
+            { id: "image", choices: [["latest", "Tag latest"], ["name", "Tên image chưa kèm phiên bản"], ["digest", "Digest"]] },
+            "digest",
             "Digest nhận diện nội dung image cụ thể.",
             "packages/working-with-a-github-packages-registry/working-with-the-container-registry",
             "Nếu chỉ học trên máy, chạy docker build rồi docker run và mở http://127.0.0.1:8080. Dịch vụ trong container phải lắng nghe trên 0.0.0.0:8000. Bỏ qua login và push để không xuất bản image.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "CLI, REST và GraphQL",
             "Tổng hợp số lượt tải và tự quản lý repo.",
             "GitHub CLI gom thao tác thường gặp trong lệnh gh. REST chia dữ liệu thành endpoint cho repo, issues hoặc releases. GraphQL cho phép chọn trường và quan hệ cần lấy trong một truy vấn, hữu ích khi tổng hợp nhiều repo.",
-            "Cài gh, xác thực bằng trình duyệt. Chạy các lệnh chỉ đọc dưới đây với repo cli/cli. Bộ lọc jq có sẵn trong gh sẽ in tên và số lượt tải mỗi asset của bản mới nhất. Thay tên repo để kiểm tra sản phẩm của mình.",
+            "Cài gh, xác thực bằng trình duyệt. Chạy các lệnh chỉ đọc dưới đây với repo cli/cli. Bộ lọc jq có sẵn trong gh sẽ in tên và số lượt tải mỗi asset của bản mới nhất. Thay tên repo để kiểm tra sản phẩm của bạn.",
             "gh auth status\ngh repo view cli/cli\ngh issue list -R cli/cli --limit 5\ngh api repos/cli/cli/releases/latest --jq '.assets[] | [.name,.download_count] | @tsv'\ngh api graphql -f query='{viewer{login}}'",
             "Nếu chưa đăng nhập, dùng gh auth login trước. Với danh sách REST có nhiều trang, dùng gh api --paginate ở endpoint hỗ trợ. Theo dõi X-RateLimit-Remaining và thời điểm reset. Với dữ liệu ít thay đổi, lưu ETag rồi gửi If-None-Match để kiểm tra thay đổi.",
             "Lượt tải gồm tải lại và bot. Không suy ra người dùng duy nhất. Không chèn token quyền ghi vào dashboard chạy trong trình duyệt. Với repo private, truy vấn qua backend xác thực.",
-            "Một người tải lại 3 lần tương ứng bao nhiêu người duy nhất?",
-            "Không suy ra được từ download_count",
-            "Chắc chắn 3",
+            "Một asset có download_count bằng 3. Có bao nhiêu người tải khác nhau?",
+            { id: "downloads", choices: [["one", "Luôn bằng một dù có người khác tải"], ["unknown", "Không suy ra được từ download_count"], ["three", "Chắc chắn 3"]] },
+            "unknown",
             "API đếm lượt tải theo asset, không xác nhận danh tính từng khách.",
             "rest/using-the-rest-api/using-pagination-in-the-rest-api",
             "Thử gh api --paginate 'repos/cli/cli/releases?per_page=5' --jq '.[].tag_name' trong Bash. Mỗi trang tối đa 5 bản, CLI theo liên kết next đến khi hết trang. Bỏ --paginate để so sánh.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Webhooks và GitHub Apps",
             "Đưa thông báo phát hành sang Telegram hoặc n8n.",
             "API theo kiểu hỏi định kỳ buộc hệ thống liên tục kiểm tra. Webhook gửi HTTP POST khi sự kiện xảy ra. GitHub App định nghĩa quyền và phạm vi cài đặt. App có thể vừa nhận webhook vừa dùng token cài đặt ngắn hạn để phản hồi.",
@@ -1392,13 +1396,13 @@
             "Xác minh trước khi phân tích JSON. Kiểm tra repo được phép, sự kiện release và action published. Lưu X-GitHub-Delivery để bỏ qua bản gửi lại. Đưa việc gửi Telegram vào hàng đợi rồi trả 2xx nhanh. Dùng Recent Deliveries kiểm tra phản hồi và thử gửi lại.",
             "Mẫu chỉ kiểm tra chữ ký. Endpoint còn phải giới hạn kích thước, chống xử lý trùng và bảo vệ token Telegram. Không chuyển toàn bộ payload private sang kênh công cộng.",
             "Dùng dữ liệu nào để kiểm tra chữ ký?",
-            "Bytes gốc nhận được",
-            "JSON đã định dạng lại",
+            { id: "signature", choices: [["raw", "Bytes gốc nhận được"], ["json", "JSON đã định dạng lại"], ["parsed", "Các trường đã tách từ JSON"]] },
+            "raw",
             "Khoảng trắng có thể thay đổi khi mã hóa JSON lần nữa.",
             "webhooks/using-webhooks/validating-webhook-deliveries",
             "Lưu thành webhook_demo.py rồi chạy python webhook_demo.py. Hai phép thử cuối dùng dữ liệu kiểm thử của GitHub và một payload bị sửa. Cả hai phải qua. Không dùng secret mẫu cho dịch vụ thật.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Bảo mật chuỗi cung ứng",
             "Kiểm soát bí mật, thư viện và nguồn gốc file build.",
             "Dependabot Alerts cảnh báo thư viện có vấn đề đã biết. Security updates có thể tạo PR vá lỗi. Version updates theo lịch giúp cập nhật cả thư viện thông thường. CodeQL phân tích luồng dữ liệu trong code. Secret scanning tìm mẫu khóa được hỗ trợ và push protection có thể chặn trước khi đẩy.",
@@ -1407,13 +1411,13 @@
             "Nếu vô tình lộ token, thu hồi hoặc xoay khóa ngay, xem nhật ký sử dụng, cập nhật secret ở dịch vụ cần thiết và đánh giá phạm vi lộ. SBOM liệt kê thành phần. Attestation ghi nhận nguồn gốc build để bên nhận kiểm tra theo danh tính mong đợi.",
             "Tính năng quét phụ thuộc gói và visibility. Không để workflow có quyền ghi chạy mã PR ngoài chưa duyệt. Đặc biệt thận trọng với pull_request_target. Kết quả quét sạch không đảm bảo hết lỗ hổng.",
             "Việc đầu tiên khi token thật bị công khai?",
-            "Chỉ xóa dòng đó",
-            "Thu hồi hoặc thay token",
+            { id: "leak", choices: [["delete", "Chỉ xóa dòng đó"], ["private", "Chuyển repo sang private rồi tiếp tục dùng token"], ["revoke", "Thu hồi hoặc thay token"]] },
+            "revoke",
             "Khóa có thể đã bị sao chép từ lịch sử hoặc log.",
             "code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates",
             "Commit cấu hình vào nhánh mặc định. Xem nhật ký lần kiểm tra trong Dependency graph → Dependabot. Không có PR mới chưa chắc là lỗi, có thể các phiên bản đã phù hợp.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Codespaces và github.dev",
             "Sửa nhanh trên trình duyệt hoặc mở máy lập trình cloud.",
             "Khi đang xem repo, nhấn dấu chấm để mở github.dev. Trình soạn thảo này thích hợp sửa tài liệu, commit và tạo PR. Nếu cần terminal, chạy Python hoặc xem website trực tiếp, mở Code rồi Codespaces và tạo môi trường trên nhánh đang làm.",
@@ -1422,30 +1426,30 @@
             "Dev container mô tả môi trường hỗ trợ phát triển để máy mới có thể tạo lại công cụ. Commit và push công việc cần giữ. Nếu chỉ muốn xem file, phím t tìm nhanh theo tên và phím ? mở danh sách phím tắt trong ngữ cảnh hỗ trợ.",
             "Giữ port ở chế độ private. Dừng Codespace sau khi dùng, kiểm tra cả dung lượng lưu trữ khi máy dừng. Đọc các lệnh khởi tạo trong repo lạ trước khi cấp secret hoặc tạo môi trường.",
             "Cần chạy unittest trên iPad qua trình duyệt, nên dùng gì?",
-            "Codespaces",
-            "github.dev đơn thuần",
+            { id: "ipad", choices: [["pages", "GitHub Pages"], ["codespaces", "Codespaces"], ["editor", "github.dev đơn thuần"]] },
+            "codespaces",
             "Codespaces cung cấp máy tính từ xa và terminal.",
             "codespaces/about-codespaces/what-are-codespaces",
             "Trong terminal Codespaces, chạy python --version và kiểm tra đúng 3.12. Nếu cổng không phản hồi, xem tiến trình http.server còn chạy không và kiểm tra đúng thư mục có index.html.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Copilot và tác nhân AI",
             "Giao một lỗi nhỏ cho AI và tự đánh giá kết quả.",
-            "Gợi ý trong editor hỗ trợ viết từng dòng. Chat giúp hiểu file. Code review đề xuất vấn đề trên diff. Khi tài khoản và repo hỗ trợ, coding agent có thể nhận issue, làm việc trên nhánh riêng và tạo PR. GitHub Models hỗ trợ thử nhiều mô hình. MCP kết nối trợ lý với công cụ và dữ liệu đã cấp quyền.",
+            "Gợi ý trong editor hỗ trợ viết từng dòng. Chat giúp hiểu file. Code review đề xuất vấn đề trên diff. Khi tài khoản và repo hỗ trợ, coding agent có thể nhận issue, làm việc trên nhánh riêng và tạo PR. Trong Copilot Chat, hãy yêu cầu viết test tái hiện lỗi trước khi đề xuất bản sửa. MCP kết nối trợ lý với công cụ và dữ liệu đã cấp quyền.",
             "Thay vì yêu cầu sửa mọi lỗi, hãy giao một trường hợp có đầu vào, đầu ra, giới hạn và cách kiểm tra. Lưu quy tắc chung vào .github/copilot-instructions.md nếu công cụ đang dùng hỗ trợ. Dùng yêu cầu bên dưới cho một issue thử.",
             'Sửa lỗi CSV tiếng Việt trong exporter.py.\nTạo test tái hiện lỗi trước khi sửa.\nDùng tên mẫu Đà Nẵng, số tiền 125000 và ô chứa dấu phẩy.\nHàm export_row(name, amount) trả về một dòng CSV. Giữ thứ tự tên, số tiền. Kiểm tra cả tên "Đà Nẵng, Việt Nam".\nKhông thêm dependency hoặc sửa workflow.\nChạy python -m unittest discover -s tests -v.\nBáo rõ test chưa chạy và file đã thay đổi.',
             "Xem Files changed trước khi đọc tóm tắt của AI. Thử tên có dấu ngoặc kép, chuỗi rỗng và dữ liệu lớn. Đảm bảo test thất bại trên bản cũ rồi thành công sau sửa. Nếu quyền dùng agent chưa có, thử cùng yêu cầu trong chat với dữ liệu giả.",
             "Nội dung issue từ bên ngoài có thể chứa chỉ dẫn không đáng tin. Giới hạn quyền công cụ, không cấp khóa production. Kiểm tra mức dùng AI và chính sách dữ liệu trước khi đưa code công ty vào dịch vụ.",
-            "Bằng chứng nào thuyết phục hơn?",
-            "AI trả lời đã xong",
-            "Test tái hiện thất bại trước và đạt sau sửa",
+            "Copilot báo đã sửa lỗi CSV. Bằng chứng nào giúp bạn xác nhận bản sửa?",
+            { id: "evidence", choices: [["claim", "AI trả lời đã xong"], ["test", "Test tái hiện thất bại trước và đạt sau sửa"], ["diff", "Số dòng code AI đã thay đổi"]] },
+            "test",
             "Bằng chứng lặp lại được giúp người duyệt đánh giá độc lập.",
             "copilot/how-tos/configure-custom-instructions/add-repository-instructions",
             "Lưu file lỗi mẫu bên dưới ở gốc repo thử. Yêu cầu test đọc kết quả bằng csv.reader và kiểm tra đúng hai cột. Nếu không có Copilot, tự thay cách ghép chuỗi bằng csv.writer rồi chạy lại test.",
             "exporter.py · mẫu có lỗi",
             'def export_row(name, amount):\n    return f"{name},{amount}"',
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Vận hành và chi phí",
             "Thiết kế cách quản lý nhiều sản phẩm khi làm một mình.",
             "Organization tập hợp repo và phân quyền qua Teams. Tạo nhóm duy trì, nhóm phát hành và nhóm chỉ đọc nếu có cộng tác viên. Dùng quyền tối thiểu, bật xác thực hai yếu tố, cất mã khôi phục ngoại tuyến. Projects liên repo giúp theo dõi bug và ngày phát hành.",
@@ -1454,27 +1458,27 @@
             "Runner chuẩn hosted cho public thường miễn phí, private có hạn mức theo gói, larger runner tính riêng. Chạy test nhanh trên PR và ma trận đầy đủ trước release. Xem lượt truy cập repo ở Insights → Traffic. Lấy lượt tải asset qua API chương 17. Kiểm tra điều kiện tính phí trực tiếp trước khi tăng quy mô.",
             "Cảnh báo ngân sách chưa chắc chặn chi tiêu. Bản clone Git không chứa đầy đủ issue, file Release, cấu hình hay dữ liệu ngoài Git. Lập kế hoạch sao lưu từng nhóm dữ liệu và thử khôi phục.",
             "Hai job chạy song song 3 và 5 phút dùng bao nhiêu phút máy thô?",
-            "8 phút",
-            "5 phút",
+            { id: "minutes", choices: [["eight", "8 phút"], ["two", "2 phút"], ["five", "5 phút"]] },
+            "eight",
             "Thời gian chờ có thể gần 5 phút nhưng tổng tài nguyên là 8 phút.",
             "billing/concepts/product-billing/github-actions",
             "Trong ví dụ, Ubuntu dùng 240 phút, Windows dùng 400 phút. Nhân riêng từng phần với đơn giá runner tương ứng rồi cộng lại. Đối chiếu Usage theo repo, tách chi phí lưu trữ và phần được gói hỗ trợ.",
-          ],
-          [
+          ]),
+          reviewed("2026-12-25", [
             "Xây dựng ứng dụng sử dụng GitHub làm nơi lưu trữ dữ liệu cá nhân",
             "Thực hành với chính GitHub Mastery. Lưu trên MacBook, đọc tiếp trên điện thoại và xử lý hai bản khác nhau.",
             "Trang web và dữ liệu có vòng đời riêng. GitHub Pages phân phối index.html cho mọi người. Trình duyệt giữ tiến độ cục bộ để học offline. Khi bạn chủ động lưu lên GitHub, ứng dụng gửi một bản chụp JSON đến kho riêng qua REST API. Mỗi lần ghi thành công tạo một commit mà bạn có thể tra lại.",
             "Tạo repository github-mastery-data trong tài khoản cá nhân. Chọn Private và bật Add README để có nhánh mặc định. Trong Settings của tài khoản, mở Developer settings → Personal access tokens → Fine-grained tokens. Chọn tài khoản của bạn, hạn dùng ngắn, Only select repositories → github-mastery-data, rồi đặt Contents ở Read and write. Metadata chỉ cần đọc.",
-            "{\n  \"version\": 1,\n  \"state\": {\n    \"last\": 7,\n    \"part\": 5,\n    \"d0\": true,\n    \"b7\": true,\n    \"q7\": 0,\n    \"l00\": true\n  }\n}",
-            "Đây là ví dụ để đọc, không cần tạo file bằng tay. Chỉ số bắt đầu từ 0. last bằng 7 là chương 8, part là khối nội dung trong bài. d0 đánh dấu chương 1 đã học, b7 lưu chương 8, q7 chọn đáp án đầu và l00 là bước đầu của bài thực hành đầu tiên. version mô tả cấu trúc dữ liệu, còn SHA nhận diện nội dung file trên GitHub.",
+            "{\n  \"version\": 2,\n  \"state\": {\n    \"last\": 7,\n    \"part\": 5,\n    \"d0\": true,\n    \"b7\": true,\n    \"q.matrix\": \"six\",\n    \"l00\": true\n  }\n}",
+            "Đây là ví dụ để đọc, không cần tạo file bằng tay. Chỉ số bắt đầu từ 0. last bằng 7 là chương 8, part là khối nội dung trong bài. d0 đánh dấu chương 1 đã học, b7 lưu chương 8, q.matrix lưu đáp án “6” theo mã cố định và l00 là bước đầu của bài thực hành đầu tiên. Bản 2 đọc được tiến độ bản 1. Hãy cập nhật ứng dụng trên mọi máy trước khi đồng bộ vì bản 1 không đọc được file bản 2. version mô tả cấu trúc dữ liệu, còn SHA nhận diện nội dung file trên GitHub.",
             "Chỉ nhập token trên bản bạn tin cậy. Quyền Contents áp dụng cho cả kho, nên tách kho dữ liệu khỏi mã nguồn. Không đưa token vào JSON, đường dẫn, ảnh chụp hay commit. Thu hồi ngay nếu lộ. Kho riêng vẫn lưu lịch sử. Không dùng cách này để giữ mật khẩu, hồ sơ khách hàng hay dữ liệu thay đổi liên tục.",
             "MacBook đã lưu bản mới, điện thoại vẫn giữ SHA cũ. Nên làm gì?",
-            "Dùng SHA mới nhất để ghi đè ngay",
-            "Sao lưu bản cục bộ, đọc bản mới rồi đối chiếu",
+            { id: "conflict", choices: [["retry", "Tự động thử lại với cùng SHA cũ"], ["overwrite", "Dùng SHA mới nhất để ghi đè ngay"], ["compare", "Sao lưu bản cục bộ, đọc bản mới rồi đối chiếu"]] },
+            "compare",
             "SHA giúp phát hiện bản cũ. Sau khi đối chiếu, áp dụng lại thay đổi cần giữ và lưu một bản đã kiểm tra.",
             "rest/repos/contents#create-or-update-file-contents",
             "Trên MacBook, lưu một bài và đánh dấu một bước thực hành. Vào Cài đặt & bản in → Đồng bộ cá nhân, kết nối rồi chọn Lưu lên GitHub. Kiểm tra progress.json trong repo. Trên điện thoại, kết nối cùng tài khoản, chọn Tải từ GitHub rồi mở lại bài. So sánh dấu lưu, bước đã chọn và đoạn đang đọc."
-          ],
+          ]),
         ],
         G = [
           ["Nền tảng Git", "0", "4", "Lưu dự án, thử thay đổi và phục hồi."],
@@ -1511,7 +1515,7 @@
             "0",
             "Đưa dự án đầu tiên lên GitHub",
             "Tạo repo thử trống, .gitignore và README.md bắt đầu bằng # HoaDon",
-            "Chạy các lệnh trong bài, thay TEN bằng tài khoản của mình",
+            "Chạy các lệnh trong bài, thay TEN bằng tài khoản của bạn",
             "Mở GitHub và đối chiếu commit mới với git log -1",
             "Chạy git status và thấy working tree clean",
           ],
@@ -1581,71 +1585,68 @@
           ],
         ],
         A = [
-          ["Tạo .gitignore cho một app Python", "0"],
-          ["So sánh hai phiên bản README trước khi commit", "0"],
-          ["Lập hồ sơ cá nhân bằng repo trùng tên tài khoản", "0"],
-          ["Bắt buộc test xanh trước khi merge", "1"],
-          ["Giao thư mục thanh toán cho CODEOWNERS", "1"],
-          ["Tách một PR lớn thành hai thay đổi độc lập", "1"],
-          ["Tìm commit làm mất hướng dẫn cài đặt", "2"],
-          ["Diễn tập hoàn tác một bản sửa sai", "2"],
-          ["Làm template cho dự án freelance", "3"],
-          ["Tách thư viện định dạng tiền Việt", "3"],
-          ["Giữ phiên bản tài liệu đồng bộ qua submodule", "3"],
-          ["Tạo form báo lỗi theo hệ điều hành", "4"],
-          ["Làm roadmap quý cho ba app", "4"],
-          ["Lập milestone cho bản vá khẩn", "4"],
-          ["Vẽ luồng đơn hàng bằng Mermaid", "5"],
-          ["Bình chọn tính năng trong Discussions", "5"],
-          ["Viết trang hỏi đáp cho người cài lần đầu", "5"],
-          ["Chặn README thiếu tiêu đề", "6"],
-          ["Kiểm tra link tài liệu hỏng", "6"],
-          ["Kiểm tra định dạng code trên PR", "6"],
-          ["So sánh xử lý Unicode trên ba hệ điều hành", "7"],
-          ["Kiểm tra phiên bản Python thấp nhất còn hỗ trợ", "7"],
-          ["Tạo EXE dòng lệnh đổi CSV", "8"],
-          ["Đính kèm ảnh chụp khi test UI lỗi", "8"],
-          ["Lưu báo cáo kiểm thử bảy ngày", "8"],
-          ["Tổng hợp issue vào sáng thứ Hai", "9"],
-          ["Tạo bản build thử mỗi đêm", "9"],
-          ["Đóng gói bước kiểm tra chung cho năm repo", "9"],
-          ["Tạo bản beta cho nhóm dùng thử", "10"],
-          ["Tự tổng hợp ghi chú phát hành", "10"],
-          ["Duy trì đường dẫn tải EXE ổn định", "10"],
-          ["Tách tài liệu công khai khỏi code", "11"],
-          ["Duyệt danh sách file trước khi phát hành", "11"],
-          ["Lập sổ đối chiếu commit và checksum", "11"],
-          ["Hiển thị hộp thoại báo bản mới", "12"],
-          ["Thử cập nhật khi máy mất mạng", "12"],
-          ["Tách kênh ổn định và beta", "12"],
-          ["Xuất bản cuốn sách này", "13"],
-          ["Tạo bộ tính thuế chạy trong trình duyệt", "13"],
-          ["Làm thư viện tài liệu theo phiên bản", "13"],
-          ["Yêu cầu duyệt trước khi deploy thật", "14"],
-          ["Thử phục hồi phiên bản web cũ", "14"],
-          ["Tạo môi trường thử riêng cho từng PR", "14"],
-          ["Đóng gói API xuất hóa đơn", "15"],
-          ["Chia sẻ package UI nội bộ", "15"],
-          ["Lập danh sách digest đang chạy trên VPS", "15"],
-          ["Tạo bảng xếp hạng lượt tải", "16"],
-          ["Xuất issue sang CSV", "16"],
-          ["Tổng hợp PR chờ duyệt theo nhóm", "16"],
-          ["Báo Telegram khi có bản mới", "17"],
-          ["Chống gửi thông báo trùng", "17"],
-          ["Kết nối issue với n8n", "17"],
-          ["Quét khóa bị commit nhầm", "18"],
-          ["Xuất SBOM trước khi bàn giao", "18"],
-          ["Tự mở PR cập nhật thư viện", "18"],
-          ["Mở lớp học Python trên iPad", "19"],
-          ["Chuẩn hóa môi trường bằng dev container", "19"],
-          ["Nhờ AI viết test cho trường hợp rỗng", "20"],
-          ["So sánh hai mô hình trên bộ câu hỏi mẫu", "20"],
-          ["Lập báo cáo phút máy mỗi tháng", "21"],
-          ["Diễn tập khôi phục tài liệu và release", "21"],
-          [
-            "Lưu và khôi phục tiến độ qua GitHub Contents API",
-            "22"
-          ],
+          ["Tạo .gitignore cho một app Python", "0", "File .gitignore cho .env, .venv/ và dist/", "Chạy git check-ignore -v .env dist/app.exe và xem quy tắc khớp."],
+          ["So sánh hai phiên bản README trước khi commit", "0", "Bản diff README", "Sửa một dòng chưa stage rồi chạy git diff README.md để tìm dòng đó."],
+          ["Lập hồ sơ cá nhân bằng repo trùng tên tài khoản", "0", "README hồ sơ", "Mở trang cá nhân trong cửa sổ riêng tư và tìm phần giới thiệu."],
+          ["Bắt buộc test xanh trước khi merge", "1", "Quy tắc yêu cầu CI đạt", "Tạo PR có test lỗi và kiểm tra nút merge bị chặn."],
+          ["Giao thư mục thanh toán cho CODEOWNERS", "1", "File CODEOWNERS cho /payments/", "Mở PR sửa thư mục này và kiểm tra người được yêu cầu duyệt."],
+          ["Tách một PR lớn thành hai thay đổi độc lập", "1", "Hai PR độc lập", "Đọc Files changed và chạy test riêng trên từng nhánh."],
+          ["Tìm commit làm mất hướng dẫn cài đặt", "2", "Mã commit xóa hướng dẫn", "Dùng git show để tìm dòng bị xóa."],
+          ["Diễn tập hoàn tác một bản sửa sai", "2", "Commit hoàn tác", "So sánh file với bản trước lỗi rồi kiểm tra lịch sử vẫn còn cả hai commit."],
+          ["Làm template cho dự án freelance", "3", "Repo mẫu có cấu trúc dự án", "Tạo repo từ mẫu và kiểm tra các thư mục cần dùng."],
+          ["Tách thư viện định dạng tiền Việt", "3", "Gói định dạng tiền có phiên bản", "Cài vào app khác và so kết quả cho 125000 với mẫu đã chọn."],
+          ["Giữ phiên bản tài liệu đồng bộ qua submodule", "3", "Submodule tài liệu trỏ tới commit cụ thể", "Clone đệ quy và so SHA với phiên bản yêu cầu."],
+          ["Tạo form báo lỗi theo hệ điều hành", "4", "Biểu mẫu có trường hệ điều hành bắt buộc", "Thử gửi khi chưa chọn hệ điều hành."],
+          ["Làm roadmap quý cho ba app", "4", "Roadmap có mốc của ba app", "Lọc từng app và đối chiếu ngày bắt đầu, kết thúc."],
+          ["Lập milestone cho bản vá khẩn", "4", "Milestone chứa danh sách lỗi", "Đóng một issue và kiểm tra số việc còn mở giảm một."],
+          ["Vẽ luồng đơn hàng bằng Mermaid", "5", "Sơ đồ từ tạo đơn đến giao hàng", "Mở Preview và lần theo cả nhánh hủy đơn."],
+          ["Bình chọn tính năng trong Discussions", "5", "Cuộc bình chọn có nhiều phương án", "Bỏ phiếu thử và xem kết quả cập nhật."],
+          ["Viết trang hỏi đáp cho người cài lần đầu", "5", "Trang FAQ có liên kết cài đặt", "Mở từng liên kết khi chưa đăng nhập."],
+          ["Chặn README thiếu tiêu đề", "6", "Check tiêu đề README", "Bỏ dấu # đầu dòng để thấy lỗi rồi khôi phục để check đạt."],
+          ["Kiểm tra link tài liệu hỏng", "6", "Báo cáo URL lỗi", "Trỏ một link tới file không tồn tại và tìm nó trong log."],
+          ["Kiểm tra định dạng code trên PR", "6", "Check định dạng tự chạy", "Tạo PR có dòng sai định dạng rồi sửa và chạy lại."],
+          ["So sánh xử lý Unicode trên ba hệ điều hành", "7", "Log đọc và ghi CSV trên ba hệ điều hành", "Đối chiếu chuỗi Đà Nẵng sau mỗi lần đọc lại."],
+          ["Kiểm tra phiên bản Python thấp nhất còn hỗ trợ", "7", "Job dùng Python tối thiểu", "Xem python --version và số test đã chạy trong log."],
+          ["Tạo EXE dòng lệnh đổi CSV", "8", "EXE chuyển đổi CSV", "Chạy với tên chứa dấu phẩy và kiểm tra số cột đầu ra."],
+          ["Đính kèm ảnh chụp khi test UI lỗi", "8", "Artifact ảnh lỗi UI", "Cố ý làm test giao diện thất bại rồi tải ảnh đúng bước lỗi."],
+          ["Lưu báo cáo kiểm thử bảy ngày", "8", "Artifact báo cáo có hạn lưu bảy ngày", "Kiểm tra retention-days và ngày hết hạn của artifact."],
+          ["Tổng hợp issue vào sáng thứ Hai", "9", "Báo cáo issue đầu tuần", "Chạy tay để so số issue rồi kiểm tra lịch thứ Hai theo giờ địa phương."],
+          ["Tạo bản build thử mỗi đêm", "9", "Artifact gắn ngày build", "So ngày và SHA trong gói với lần chạy theo lịch."],
+          ["Đóng gói bước kiểm tra chung cho năm repo", "9", "Workflow dùng chung cho năm repo", "Kiểm tra cả năm lần gọi trỏ tới cùng phiên bản."],
+          ["Tạo bản beta cho nhóm dùng thử", "10", "Bản pre-release có file tải", "Kiểm tra nhãn Pre-release và tải thử đúng file."],
+          ["Tự tổng hợp ghi chú phát hành", "10", "Ghi chú phát hành theo tag", "Đối chiếu danh sách PR với khoảng giữa hai tag."],
+          ["Duy trì đường dẫn tải EXE ổn định", "10", "URL tải cố định", "Mở lại URL sau hai lần phát hành và kiểm tra phiên bản mới."],
+          ["Tách tài liệu công khai khỏi code", "11", "Repo riêng chỉ chứa tài liệu công khai", "Xem cây file và lịch sử bằng phiên chưa đăng nhập."],
+          ["Duyệt danh sách file trước khi phát hành", "11", "Danh sách file được phép phát hành", "So nội dung ZIP với danh sách và kiểm tra không có .env."],
+          ["Lập sổ đối chiếu commit và checksum", "11", "Bảng tag, SHA commit và SHA-256 của file", "Tải lại file và tính lại SHA-256 để đối chiếu."],
+          ["Hiển thị hộp thoại báo bản mới", "12", "Hộp thoại hiển thị phiên bản mới", "Giả lập máy đang dùng bản cũ rồi thử lại với bản hiện hành."],
+          ["Thử cập nhật khi máy mất mạng", "12", "Thông báo ngoại tuyến có nút thử lại", "Ngắt mạng, kiểm tra app vẫn mở và thử lại khi có mạng."],
+          ["Tách kênh ổn định và beta", "12", "Hai kênh phát hành", "Kiểm tra máy dùng kênh ổn định không nhận beta."],
+          ["Xuất bản cuốn sách này", "13", "URL GitHub Pages của sách", "Mở URL trên điện thoại và chuyển sang chương khác."],
+          ["Tạo bộ tính thuế chạy trong trình duyệt", "13", "Trang tính với bộ số liệu giả", "So kết quả với ví dụ tính tay và thử đầu vào rỗng."],
+          ["Làm thư viện tài liệu theo phiên bản", "13", "Trang chọn phiên bản tài liệu", "Chuyển phiên bản và kiểm tra tiêu đề đổi đúng."],
+          ["Yêu cầu duyệt trước khi deploy thật", "14", "Deployment chờ phê duyệt", "Kiểm tra job production chưa chạy trước khi người duyệt đồng ý."],
+          ["Thử phục hồi phiên bản web cũ", "14", "Bản triển khai từ tag cũ", "Đối chiếu mã phiên bản và thử lại liên kết chính."],
+          ["Tạo môi trường thử riêng cho từng PR", "14", "URL xem trước theo PR", "Mở hai PR và kiểm tra mỗi URL hiển thị đúng thay đổi riêng."],
+          ["Đóng gói API xuất hóa đơn", "15", "Image chạy API hóa đơn", "Chạy container cục bộ rồi gửi đơn mẫu và kiểm tra phản hồi."],
+          ["Chia sẻ package UI nội bộ", "15", "Gói UI giới hạn người đọc", "Thử cài với tài khoản có quyền và xác nhận truy cập ẩn danh bị chặn."],
+          ["Lập danh sách digest đang chạy trên VPS", "15", "Bảng dịch vụ và digest", "So từng dòng với image thực tế của container đang chạy."],
+          ["Tạo bảng xếp hạng lượt tải", "16", "Bảng asset theo lượt tải giảm dần", "So ba dòng đầu với download_count từ API."],
+          ["Xuất issue sang CSV", "16", "File CSV có số và tiêu đề issue", "Đọc lại tiêu đề chứa dấu phẩy và kiểm tra số cột."],
+          ["Tổng hợp PR chờ duyệt theo nhóm", "16", "Danh sách PR theo nhóm duyệt", "Đối chiếu với Reviewers trên một PR của từng nhóm."],
+          ["Báo Telegram khi có bản mới", "17", "Tin nhắn có tag và link release", "Phát lại sự kiện mẫu trong kênh thử và mở link."],
+          ["Chống gửi thông báo trùng", "17", "Nhật ký ID sự kiện đã xử lý", "Gửi hai lần cùng ID và kiểm tra chỉ có một thông báo."],
+          ["Kết nối issue với n8n", "17", "Luồng n8n nhận issue mới", "Tạo issue thử rồi so số issue với dữ liệu trong lần chạy."],
+          ["Quét khóa bị commit nhầm", "18", "Báo cáo quét secret", "Dùng chuỗi thử vô hại do công cụ hỗ trợ và tìm cảnh báo tương ứng."],
+          ["Xuất SBOM trước khi bàn giao", "18", "File SBOM", "Đối chiếu tên và phiên bản một thư viện với file khóa."],
+          ["Tự mở PR cập nhật thư viện", "18", "PR nâng phiên bản từ Dependabot", "Kiểm tra diff file khóa và kết quả CI."],
+          ["Mở lớp học Python trên iPad", "19", "Codespace chạy được Python", "Chạy print(2+3) trong Python trên iPad và kiểm tra kết quả 5."],
+          ["Chuẩn hóa môi trường bằng dev container", "19", "Cấu hình devcontainer.json", "Rebuild rồi đối chiếu phiên bản Python với cấu hình."],
+          ["Nhờ AI viết test cho trường hợp rỗng", "20", "Test đầu vào rỗng", "Chạy test với hàm cố ý trả sai rồi khôi phục và chạy lại."],
+          ["Dùng Copilot viết test cho tên khách hàng chứa dấu phẩy", "20", "Test CSV cho tên có dấu phẩy", "Dùng csv.reader đọc lại và kiểm tra tên nguyên vẹn trong cột đầu."],
+          ["Lập báo cáo phút máy mỗi tháng", "21", "Bảng phút máy theo tháng", "Cộng thời lượng các job trong một lần chạy và so với dòng tương ứng."],
+          ["Diễn tập khôi phục tài liệu và release", "21", "Bản khôi phục ở kho riêng", "Mở tài liệu và so checksum file release với bản sao lưu."],
+          ["Lưu và khôi phục tiến độ qua GitHub Contents API", "22", "File progress.json trong kho private", "Tải trên máy thứ hai rồi đối chiếu chương, đáp án và dấu lưu."],
         ],
         V = [
           "Git=Hệ thống lưu lịch sử phân tán;Repository=Kho dự án có lịch sử phiên bản;Staging area=Vùng chọn thay đổi cho commit tới;Commit=Mốc lưu có định danh và thông điệp;Remote=Địa chỉ kho Git khác;Push=Gửi commit và cập nhật tham chiếu ở remote;Clone=Tạo bản sao Git trên máy",
@@ -1655,7 +1656,7 @@
           "Issue=Đầu việc hoặc vấn đề cần theo dõi;Milestone=Mốc gom các đầu việc;Project=Bảng quản lý công việc;Label=Nhãn để phân loại",
           "README=Trang giới thiệu dự án;Gist=Đoạn tài liệu hoặc code có thể chia sẻ;Permalink=Liên kết cố định tới một mốc",
           "CI=Tích hợp và kiểm tra thay đổi thường xuyên;Workflow=Quy trình khai báo trong YAML;Job=Nhóm bước chạy trên một runner;Step=Một lệnh hoặc action trong job;YAML=Định dạng cấu hình dựa vào thụt dòng;Checkout=Đưa nội dung một phiên bản Git ra thư mục làm việc",
-          "Runner=Máy chạy một job;Matrix=Tập tổ hợp môi trường kiểm thử;Self-hosted=Máy chạy do mình quản trị",
+          "Runner=Máy chạy một job;Matrix=Tập tổ hợp môi trường kiểm thử;Self-hosted=Máy chạy do bạn quản trị",
           "Build=Quá trình tạo sản phẩm từ mã;Artifact=File lưu kết quả của lần chạy;Cache=Dữ liệu tái sử dụng để tăng tốc",
           "Cron=Cú pháp lịch chạy;Dispatch=Sự kiện chủ động yêu cầu chạy;Reusable workflow=Quy trình có thể gọi từ quy trình khác",
           "Tag=Tên gắn cho mốc Git;Release=Bản phát hành gắn tag;Asset=File đính kèm bản phát hành;SemVer=Quy ước phiên bản major.minor.patch",
@@ -1668,7 +1669,7 @@
           "Webhook=Thông báo HTTP gửi khi có sự kiện;Payload=Dữ liệu kèm sự kiện;GitHub App=Ứng dụng tích hợp được cấp quyền theo phạm vi cài đặt",
           "Dependabot=Công cụ theo dõi và cập nhật thư viện;CodeQL=Công cụ truy vấn và phân tích mã;SBOM=Danh mục thành phần phần mềm;Attestation=Bằng chứng có thể xác minh về quá trình tạo sản phẩm",
           "Codespaces=Môi trường lập trình trên cloud;Dev container=Mô tả môi trường phát triển bằng container",
-          "Agent=Trợ lý có thể thực hiện nhiều bước với công cụ được phép;MCP=Giao thức kết nối trợ lý với công cụ và dữ liệu",
+          "Copilot Chat=Trợ lý hội thoại giúp giải thích mã và đề xuất kiểm thử;Agent=Trợ lý có thể thực hiện nhiều bước với công cụ được phép;MCP=Giao thức kết nối trợ lý với công cụ và dữ liệu",
           "Organization=Không gian quản trị repo và thành viên;Team=Nhóm người dùng trong tổ chức;Insights=Khu vực thống kê hoạt động của repo",
           "Blob SHA=Mã nhận diện nội dung một file trong Git;Fine-grained PAT=Token cá nhân có thể giới hạn theo kho và quyền;Bản chụp tiến độ=Trạng thái học tại một thời điểm",
         ],
@@ -1714,6 +1715,251 @@
           ["SemVer", "semver.org/lang/vi/"],
           ["Git", "git-scm.com/book/en/v2"],
         ];
+      const flow = ["Push", "Test", "Build", "Duyệt", "Release", "Cập nhật"],
+        explain = [
+          "GitHub nhận commit sửa lỗi CSV. Workflow đọc mã nguồn với quyền tối thiểu.",
+          "Chạy test tên Đà Nẵng và tổng tiền. Chỉ khi đạt mới tạo file.",
+          "Máy Windows đóng gói EXE, chạy thử và tải artifact lên.",
+          "Người duyệt đối chiếu phiên bản, chữ ký và danh sách file công khai.",
+          "Đăng asset đã duyệt lên repo tải về. Mã nguồn ở lại repo private.",
+          "Ứng dụng hỏi API, kiểm tra chữ ký và xin phép khách cài phiên bản mới.",
+        ];
+
+      const key = "ghmastery.v2";
+      // Vị trí trong bản cũ cố định, độc lập với thứ tự hiển thị hiện tại.
+      const legacyQuiz = [
+        ["offline", "commit", "push"],
+        ["base", "main", "fix"],
+        ["undo", "erase", "revert"],
+        ["shared", "package", "template"],
+        ["release", "commit", "milestone"],
+        ["vote", "discussions", "secret"],
+        ["checks", "always", "rule"],
+        ["matrix", "six", "two"],
+        ["binary", "cache", "artifact"],
+        ["manual", "dispatch", "call"],
+        ["tag", "asset", "all"],
+        ["source", "private", "release"],
+        ["semver", "numeric", "text"],
+        ["pages", "repo", "site"],
+        ["jobs", "needs", "runner"],
+        ["image", "latest", "digest"],
+        ["downloads", "unknown", "three"],
+        ["signature", "raw", "json"],
+        ["leak", "delete", "revoke"],
+        ["ipad", "codespaces", "editor"],
+        ["evidence", "claim", "test"],
+        ["minutes", "eight", "five"],
+        ["conflict", "overwrite", "compare"]
+      ];
+      const quizzes = new Map(D.map(d => ["q." + d[8].id, d[8].choices]));
+      let s = {},
+        persist = true,
+        timer,
+        route,
+        idx,
+        step = 0,
+        fail = false;
+      try {
+        const current = localStorage.getItem(key);
+        s = readProgress(current === null
+          ? {version: 1, state: JSON.parse(localStorage.getItem("ghmastery.v1") ?? "{}")}
+          : JSON.parse(current));
+      } catch {
+        persist = false;
+      }
+      function save() {
+        try {
+          localStorage.setItem(key, snapshot(s));
+        } catch {
+          persist = false;
+          toast("Không lưu được trên trình duyệt. Hãy xuất tiến độ.");
+        }
+      }
+      function snapshot(state) {
+        return JSON.stringify({version: 2, state: readProgress({version: 2, state})});
+      }
+      function backup() {
+        download(
+          "GitHub-Mastery-progress.json",
+          snapshot(s),
+          "application/json",
+        );
+      }
+      function readProgress(data) {
+        const state = data?.state;
+        if (![1,2].includes(data?.version) || !state || typeof state !== "object" || Array.isArray(state))
+          throw Error("Sai định dạng tiến độ.");
+        const clean = {};
+        for (const [k,v] of Object.entries(state)) {
+          if (data.version === 1 && /^q(0|[1-9]\d?)$/.test(k)) {
+            const old = legacyQuiz[Number(k.slice(1))];
+            if (!old || ![0,1].includes(v)) throw Error("Đáp án cũ không hợp lệ.");
+            clean["q." + old[0]] = old[v + 1];
+            continue;
+          }
+          if (data.version === 2 && quizzes.get(k)?.some(([id]) => id === v)) {
+            clean[k] = v;
+            continue;
+          }
+          const chapter = /^[bd](0|[1-9]\d?)$/.test(k) && D[+k.slice(1)];
+          if ((k === "dark" && typeof v === "boolean") ||
+              (chapter && typeof v === "boolean") ||
+              (/^l\d\d$/.test(k) && L[+k[1]]?.[+k[2]+2] && typeof v === "boolean") ||
+              (k === "last" && Number.isInteger(v) && D[v]) ||
+              (k === "part" && Number.isInteger(v) && v >= 0 && v < 100))
+            clean[k] = v;
+          else throw Error("Trường tiến độ không hợp lệ.");
+        }
+        return clean;
+      }
+
+      function restore(input) {
+        if (!input.files[0]) return;
+        return input.files[0]
+          .text()
+          .then((t) => {
+            const r = readProgress(JSON.parse(t));
+            if (confirm("Thay thế tiến độ hiện tại bằng bản đã chọn?")) {
+              s = r;
+              save();
+              render();
+              toast("Đã nhập tiến độ");
+            }
+          })
+          .catch(() => toast("File tiến độ không hợp lệ"));
+      }
+
+      // Chỉ giữ thông tin kết nối trong tab. Bản xuất chỉ chứa trạng thái học.
+      const personal = (() => {
+        const repo = "github-mastery-data";
+        let token = "", owner = "", base, busy = false, status = "";
+        function panel() {
+          const resume = Number.isInteger(s.last) && D[s.last]
+            ? link("c"+s.last+"-p"+(s.part||0),"Đọc tiếp chương "+n(s.last)) : "";
+          return `<section class="sync box pad noPrint" id="personal">
+            <h2 style="margin-top:0">Đồng bộ cá nhân</h2>
+            <p>Hãy cập nhật sách trên mọi thiết bị trước khi đồng bộ. Bản cũ không đọc được tiến độ phiên bản 2. Chỉ lưu lên GitHub khi bạn bấm nút. Trước khi đổi máy, lưu lên GitHub. Sang máy khác, tải về trước khi học. Mỗi bản mới tạo một commit riêng.</p>
+            ${owner ? `<p><b>${owner}/${repo}</b> · Private</p>
+              <div class="tools">
+              ${btn("personal.run('push')","Lưu lên GitHub","primary")}
+              ${btn("personal.run('pull')","Tải từ GitHub")}
+              ${btn("personal.disconnect()","Ngắt kết nối")}
+              </div>` :
+              `<p>Tạo kho <b>${repo}</b> ở tài khoản cá nhân, chọn Private và thêm README. Cấp token ngắn hạn chỉ cho kho này với Contents → Read and write.</p>
+              <div class="tools">${link("c22","Hướng dẫn chương 23")}
+              ${linkExternal("Tạo kho","github.com/new?name="+repo)}
+              ${linkExternal("Tạo token","github.com/settings/personal-access-tokens/new")}</div>
+              <label>Fine-grained token<input type="password" id="pat" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…"></label>
+              <small>Chỉ nhập trên bản tin cậy. Trên máy dùng chung, hãy ngắt kết nối trước khi rời máy. Nếu lộ token, thu hồi ngay trong GitHub Settings → Developer settings. Token gửi trực tiếp đến GitHub API và giữ trong bộ nhớ tab đến khi ngắt kết nối hoặc tải lại trang.</small>
+              <div class="tools">${btn("personal.run('connect')","Kết nối GitHub","primary")}</div>`}
+            <p role="status">${esc(busy ? "Đang liên hệ GitHub…" : status)}</p>
+            ${resume}
+          </section>`;
+        }
+        function update() {
+          const box = $("#personal");
+          if (!box) return;
+          box.outerHTML = panel();
+          $("#personal").querySelectorAll("button").forEach(el=>el.disabled=busy);
+        }
+        function disconnect() {
+          if (busy) return;
+          token = owner = "";
+          base = undefined;
+          status = "Đã ngắt kết nối. Tiến độ trên máy vẫn được giữ.";
+          update();
+        }
+        async function api(path, body, allowMissing=false) {
+          const res = await fetch("https://api.github.com"+path, {
+            method: body ? "PUT" : "GET",
+            headers: {Authorization:"Bearer "+token,Accept:"application/vnd.github+json",
+                      ...(body ? {"Content-Type":"application/json"} : {})},
+            body:body ? JSON.stringify(body) : undefined,
+            cache:"no-store", redirect:"error", credentials:"omit", referrerPolicy:"no-referrer",
+            signal:AbortSignal.timeout(20000)
+          });
+          if (allowMissing && res.status === 404) return null;
+          if (res.status === 401) {
+            token = owner = "";
+            base = undefined;
+          }
+          if (!res.ok) throw Error(({
+            401:"Token không hợp lệ hoặc đã hết hạn. Hãy kết nối lại.",
+            403:"Kiểm tra quyền Contents, hạn mức API và quy tắc của kho.",
+            404:"Không tìm thấy kho hoặc token chưa được cấp quyền đọc.",
+            409:"Xung đột phiên bản. Xuất bản trên máy rồi tải lại từ GitHub.",
+            422:"Không ghi được. Kiểm tra phiên bản file và quy tắc nhánh."
+          })[res.status] || "GitHub trả lỗi HTTP "+res.status);
+          return res.json();
+        }
+        async function run(action) {
+          if (busy || route !== "9") return;
+          if (action === "connect") {
+            const value = $("#pat").value.trim();
+            $("#pat").value = "";
+            if (!/^github_pat_[a-zA-Z0-9_]+$/.test(value)) {
+              status="Hãy dùng fine-grained token bắt đầu bằng github_pat_.";
+              update(); return;
+            }
+            token=value;
+          }
+          busy=true;
+          update();
+          try {
+            const login = owner || (await api("/user")).login;
+            if (!/^[a-z\d-]+$/i.test(login)) throw Error("Tài khoản không hợp lệ.");
+            const root="/repos/"+login+"/"+repo;
+            const meta=await api(root);
+            if (meta.visibility !== "private" || meta.private !== true || meta.owner?.login !== login || meta.name !== repo)
+              throw Error("Chỉ hỗ trợ kho riêng tư github-mastery-data thuộc tài khoản của bạn.");
+            if (meta.size===0 && !(await api(root+"/branches")).length)
+              throw Error("Hãy thêm README vào kho để tạo nhánh mặc định.");
+            const path=root+"/contents/progress.json";
+            const remote=await api(path,null,true);
+            let state;
+            if (remote) {
+              if (remote.type!=="file" || !remote.sha || remote.encoding!=="base64" || remote.size>65536)
+                throw Error("Không thể xác minh progress.json. Đã dừng thao tác.");
+              state=readProgress(JSON.parse(atob(remote.content)));
+            }
+            if (action==="connect") {
+              owner=login;
+              base=remote?.sha;
+              status=remote ? "Đã kết nối. Bản trên GitHub có "+D.filter((_,i)=>state["d"+i]).length+" chương đã học. Chọn tải hoặc lưu." : "Đã kết nối. Chưa thấy progress.json. Chọn Lưu lên GitHub để tạo.";
+            } else if (action==="pull") {
+              if (!remote) throw Error("Chưa tìm thấy progress.json. Kiểm tra quyền đọc hoặc lưu từ thiết bị đầu tiên.");
+              if (route !== "9") throw Error("Mở lại Cài đặt để tải tiến độ.");
+              if (!confirm("Thay tiến độ trên máy bằng bản của "+owner+" trên GitHub? Nếu cần giữ bản cũ, hủy và xuất JSON trước.")) return;
+              s=state;
+              base=remote.sha;
+              save();
+              render(true);
+              status=persist ? "Đã tải tiến độ về máy." : "Chỉ giữ trong tab vì trình duyệt chặn lưu trữ.";
+            } else if (action==="push") {
+              if (base!==remote?.sha) throw Error("Bản trên GitHub đã thay đổi. Đã dừng ghi. Xuất JSON trên máy trước khi tải lại và đối chiếu.");
+              const content=snapshot(s);
+              if (remote && content===snapshot(state)) {
+                status="Tiến độ đã khớp. Không tạo commit mới."; return;
+              }
+              if (!confirm(remote ? "Thay progress.json trên GitHub bằng tiến độ máy này? Hai bản không tự gộp." : "Tạo progress.json trong kho riêng của "+owner+"?")) return;
+              const result=await api(path,{message:"Cập nhật tiến độ GitHub Mastery",content:btoa(content),sha:base});
+              base=result.content.sha;
+              status="Đã lưu lên GitHub lúc "+new Date().toLocaleTimeString("vi-VN")+".";
+            }
+          } catch(e) {
+            if (!owner) token="";
+            status=e instanceof TypeError || e.name==="TimeoutError" ? "Không xác nhận được kết quả. Kiểm tra mạng và file trên GitHub trước khi thử lại." :
+              e instanceof SyntaxError || e.name==="InvalidCharacterError" ? "progress.json không hợp lệ. Đã dừng thao tác." : e.message;
+          } finally {
+            busy=false;
+            update();
+            if (!$("#personal")) toast(status);
+          }
+        }
+        return {panel,run,disconnect};
+      })();
+
       const $ = (s) => document.querySelector(s),
         B = document.body,
         esc = (v) =>
@@ -1765,32 +2011,11 @@
           "Kho ý tưởng",
           "Từ điển",
           "Cài đặt & bản in",
-        ],
-        key = "ghmastery.v1";
-      let s = {},
-        persist = true,
-        timer,
-        route,
-        idx,
-        step = 0,
-        fail = false;
-      try {
-        s = JSON.parse(localStorage.getItem(key)) || {};
-      } catch {
-        persist = false;
-      }
+        ];
       function toast(x) {
         $("#toast").textContent = x;
         clearTimeout(window.note);
         window.note = setTimeout(() => ($("#toast").textContent = ""), 2700);
-      }
-      function save() {
-        try {
-          localStorage.setItem(key, JSON.stringify(s));
-        } catch {
-          persist = false;
-          toast("Không lưu được trên trình duyệt. Hãy xuất tiến độ.");
-        }
       }
       const count = () => D.filter((d, i) => s["d" + i]).length,
         link = (r, title, c = "btn") =>
@@ -2009,8 +2234,8 @@
           <div class="tools">${link(9,"Mở Cài đặt","primary")}${linkExternal("Hướng dẫn cấp token","docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens")}</div>`;
       }
       function chapter(i, print = false) {
-        let [a, b, c, d, e, f, g, q, x, y, z, u] = D[i],
-          correct = [2, 4, 6, 8, 11, 13, 15, 18, 20, 22].includes(i) ? 1 : 0;
+        let [a, b, c, d, e, f, g, q, quiz, correct, z, u] = D[i];
+        const selected = s["q." + quiz.id];
         return (
           '<section class="lesson"><div class="row spread"><span class="pill">Chương ' +
           n(i) +
@@ -2020,7 +2245,9 @@
             I(4) + (s["b" + i] ? "Đã lưu" : "Lưu bài"),
           ) +
           "</div>" +
-          title(a, b) +
+          title(a, b + " " +
+            '<small class="muted">Rà soát ngày <time datetime="' + D[i].reviewed + '">' +
+            D[i].reviewed.split("-").reverse().join("/") + '</time></small>') +
           "<p>" +
           c +
           (i === 22 ? "</p><h2>Chuẩn bị kho riêng</h2><p>" : "</p><h2>Thử với HoaDon</h2><p>") +
@@ -2036,21 +2263,21 @@
           g +
           '</div><div class="box pad quiz"><h3>Tự kiểm tra</h3>' +
           q +
-          [x, y]
-            .map((v, j) =>
+          quiz.choices
+            .map(([id, v], j) =>
               btn(
-                "grade(" + i + "," + j + "," + correct + ")",
+                "grade(" + i + "," + j + ")",
                 v,
                 "btn " +
-                  (s["q" + i] === j ? (j === correct ? "good" : "bad") : ""),
+                  (selected === id ? (id === correct ? "good" : "bad") : ""),
               ),
             )
             .join("") +
           '<div class="answer">' +
           (print
-            ? "Đáp án · " + [x, y][correct] + ". " + z
-            : s["q" + i] != null
-              ? (s["q" + i] === correct ? "Chính xác. " : "Thử lại nhé. ") + z
+            ? "Đáp án · " + quiz.choices.find(([id]) => id === correct)[1] + ". " + z
+            : selected != null
+              ? (selected === correct ? "Chính xác. " : "Thử lại nhé. ") + z
               : "") +
           '</div></div><a class="btn" target="_blank" rel="noopener" href="https://docs.github.com/en/' +
           u +
@@ -2080,23 +2307,15 @@
           { preventScroll: true },
         );
       }
-      function grade(i, j, c) {
-        s["q" + i] = j;
+      function grade(i, j) {
+        const quiz = D[i][8];
+        s["q." + quiz.id] = quiz.choices[j][0];
         save();
         render(true);
         document
           .querySelectorAll(".quiz button")
           [j]?.focus({ preventScroll: true });
       }
-      const flow = ["Push", "Test", "Build", "Duyệt", "Release", "Cập nhật"],
-        explain = [
-          "GitHub nhận commit sửa lỗi CSV. Workflow đọc mã nguồn với quyền tối thiểu.",
-          "Chạy test tên Đà Nẵng và tổng tiền. Chỉ khi đạt mới tạo file.",
-          "Máy Windows đóng gói EXE, chạy thử và tải artifact lên.",
-          "Người duyệt đối chiếu phiên bản, chữ ký và danh sách file công khai.",
-          "Đăng asset đã duyệt lên repo tải về. Mã nguồn ở lại repo private.",
-          "Ứng dụng hỏi API, kiểm tra chữ ký và xin phép khách cài phiên bản mới.",
-        ];
       function sim() {
         return (
           '<div class="box pad noPrint"><div class="row spread"><b>Mô phỏng CI/CD</b><small>Không chạy lệnh thật</small></div><div id="stage"></div><label class="check"><input type="checkbox" onchange="fail=this.checked;move(0)" ' +
@@ -2159,7 +2378,7 @@
           ? Object.keys(dict)
               .sort((a, b) => a.localeCompare(b, "vi"))
               .map((k) => [k, dict[k][1], dict[k][0]])
-          : A.map(([t, i], k) => [t, i, "", k]);
+          : A.map(([t, i, output, check], k) => [t, i, output + " " + check, k]);
         const hits = rows.filter(([t, i, d]) =>
           norm([t, d, D[i][0]].join(" ")).includes(query),
         );
@@ -2186,8 +2405,10 @@
                   '<span class="num">' +
                     n(k) +
                     '</span><span class="txt">' +
-                    t +
-                    "<small>" +
+                    esc(t) +
+                    "<small><b>Đầu ra</b> · " + esc(A[k][2]) +
+                    "</small><small><b>Tự kiểm tra</b> · " + esc(A[k][3]) +
+                    "</small><small>" +
                     D[i][0] +
                     '</small></span><span class="muted">›</span>',
                   "item",
@@ -2359,7 +2580,7 @@
             );
           case 3:
             return (
-              h("Các chương anh đã đánh dấu để đọc lại.") +
+              h("Các chương bạn đã đánh dấu để đọc lại.") +
               (D.map((d, i) => (s["b" + i] ? item(i) : "")).join("") ||
                 "<p>Chưa có chương nào. Mở một bài, chọn Lưu bài ở góc trên.</p>" +
                   link(1, "Chọn chương"))
@@ -2457,10 +2678,10 @@
                 "Tiến độ lưu trên thiết bị này trong hồ sơ trình duyệt đang dùng. Hai người dùng chung hồ sơ sẽ dùng chung tiến độ trên trang này. Hãy xuất bản sao trước khi xóa dữ liệu trang, đổi máy hoặc chuyển giữa bản online và offline.",
               ) +
               personal.panel() +
-              "<p>Trong mỗi chương, bấm <b>Sao chép link</b> để lấy liên kết đến đoạn đang xem. Gửi link cho chính mình và mở trên điện thoại. Link chỉ chứa vị trí đọc, không chứa điểm hay tiến độ. Bản offline tạo link đến GitHub Pages.</p><h2>Tiến độ cá nhân</h2><p>" +
+              "<p>Trong mỗi chương, bấm <b>Sao chép link</b> để lấy liên kết đến đoạn đang xem. Bạn có thể mở link này trên điện thoại. Link chỉ chứa vị trí đọc, không chứa điểm hay tiến độ. Bản offline tạo link đến GitHub Pages.</p><h2>Tiến độ cá nhân</h2><p>" +
               count() +
               " chương đã học · " +
-              D.filter((d, i) => s["q" + i] != null).length +
+              D.filter((d, i) => s["q." + d[8].id] != null).length +
               " câu đã trả lời. " +
               (persist ? "" : "Trình duyệt đang chặn lưu trữ. ") +
               'Nếu không kết nối GitHub, bạn có thể xuất file JSON và nhập trên máy mới. Nhập sẽ thay thế tiến độ hiện tại.</p><div class="tools">' +
@@ -2491,172 +2712,6 @@
         a.download = name;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      }
-      function backup() {
-        download(
-          "GitHub-Mastery-progress.json",
-          JSON.stringify({ version: 1, state: s }),
-          "application/json",
-        );
-      }
-      function readProgress(data) {
-        const state = data?.state;
-        if (data?.version !== 1 || !state || typeof state !== "object" || Array.isArray(state))
-          throw Error("Sai định dạng tiến độ.");
-        const clean = {};
-        for (const [k,v] of Object.entries(state)) {
-          const chapter = /^[bdq](0|[1-9]\d?)$/.test(k) && D[+k.slice(1)];
-          if ((k === "dark" && typeof v === "boolean") ||
-              (chapter && (k[0] === "q" ? [0,1].includes(v) : typeof v === "boolean")) ||
-              (/^l\d\d$/.test(k) && L[+k[1]]?.[+k[2]+2] && typeof v === "boolean") ||
-              (k === "last" && Number.isInteger(v) && D[v]) ||
-              (k === "part" && Number.isInteger(v) && v >= 0 && v < 100))
-            clean[k] = v;
-          else throw Error("Trường tiến độ không hợp lệ.");
-        }
-        return clean;
-      }
-
-      // Chỉ giữ thông tin kết nối trong tab. Bản xuất chỉ chứa trạng thái học.
-      const personal = (() => {
-        const repo = "github-mastery-data";
-        let token = "", owner = "", base, busy = false, status = "";
-        const snapshot = state => JSON.stringify({version:1,state:readProgress({version:1,state})});
-        function panel() {
-          const resume = Number.isInteger(s.last) && D[s.last]
-            ? link("c"+s.last+"-p"+(s.part||0),"Đọc tiếp chương "+n(s.last)) : "";
-          return `<section class="sync box pad noPrint" id="personal">
-            <h2 style="margin-top:0">Đồng bộ cá nhân</h2>
-            <p>Chỉ lưu khi bạn bấm nút. Trước khi đổi máy, lưu lên GitHub. Sang máy khác, tải về trước khi học. Mỗi bản mới tạo một commit riêng.</p>
-            ${owner ? `<p><b>${owner}/${repo}</b> · Private</p>
-              <div class="tools">
-              ${btn("personal.run('push')","Lưu lên GitHub","primary")}
-              ${btn("personal.run('pull')","Tải từ GitHub")}
-              ${btn("personal.disconnect()","Ngắt kết nối")}
-              </div>` :
-              `<p>Tạo kho <b>${repo}</b> ở tài khoản cá nhân, chọn Private và thêm README. Cấp token ngắn hạn chỉ cho kho này với Contents → Read and write.</p>
-              <div class="tools">${link("c22","Hướng dẫn chương 23")}
-              ${linkExternal("Tạo kho","github.com/new?name="+repo)}
-              ${linkExternal("Tạo token","github.com/settings/personal-access-tokens/new")}</div>
-              <label>Fine-grained token<input type="password" id="pat" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…"></label>
-              <small>Chỉ nhập trên bản tin cậy. Token gửi trực tiếp đến GitHub API và giữ trong bộ nhớ tab đến khi ngắt kết nối hoặc tải lại trang.</small>
-              <div class="tools">${btn("personal.run('connect')","Kết nối GitHub","primary")}</div>`}
-            <p role="status">${esc(busy ? "Đang liên hệ GitHub…" : status)}</p>
-            ${resume}
-          </section>`;
-        }
-        function update() {
-          const box = $("#personal");
-          if (!box) return;
-          box.outerHTML = panel();
-          $("#personal").querySelectorAll("button").forEach(el=>el.disabled=busy);
-        }
-        function disconnect() {
-          if (busy) return;
-          token = owner = "";
-          base = undefined;
-          status = "Đã ngắt kết nối. Tiến độ trên máy vẫn được giữ.";
-          update();
-        }
-        async function api(path, body, allowMissing=false) {
-          const res = await fetch("https://api.github.com"+path, {
-            method: body ? "PUT" : "GET",
-            headers: {Authorization:"Bearer "+token,Accept:"application/vnd.github+json",
-                      ...(body ? {"Content-Type":"application/json"} : {})},
-            body:body ? JSON.stringify(body) : undefined,
-            cache:"no-store", redirect:"error", credentials:"omit", referrerPolicy:"no-referrer",
-            signal:AbortSignal.timeout(20000)
-          });
-          if (allowMissing && res.status === 404) return null;
-          if (!res.ok) throw Error(({
-            401:"Token không hợp lệ hoặc đã hết hạn. Hãy kết nối lại.",
-            403:"Kiểm tra quyền Contents, hạn mức API và quy tắc của kho.",
-            404:"Không tìm thấy kho hoặc token chưa được cấp quyền đọc.",
-            409:"Xung đột phiên bản. Xuất bản trên máy rồi tải lại từ GitHub.",
-            422:"Không ghi được. Kiểm tra phiên bản file và quy tắc nhánh."
-          })[res.status] || "GitHub trả lỗi HTTP "+res.status);
-          return res.json();
-        }
-        async function run(action) {
-          if (busy || route !== "9") return;
-          if (action === "connect") {
-            const value = $("#pat").value.trim();
-            $("#pat").value = "";
-            if (!/^github_pat_[a-zA-Z0-9_]+$/.test(value)) {
-              status="Hãy dùng fine-grained token bắt đầu bằng github_pat_.";
-              update(); return;
-            }
-            token=value;
-          }
-          busy=true;
-          update();
-          try {
-            const login = owner || (await api("/user")).login;
-            if (!/^[a-z\d-]+$/i.test(login)) throw Error("Tài khoản không hợp lệ.");
-            const root="/repos/"+login+"/"+repo;
-            const meta=await api(root);
-            if (meta.private !== true || meta.owner?.login !== login || meta.name !== repo)
-              throw Error("Chỉ hỗ trợ kho riêng tư github-mastery-data thuộc tài khoản của bạn.");
-            if (meta.size===0 && !(await api(root+"/branches")).length)
-              throw Error("Hãy thêm README vào kho để tạo nhánh mặc định.");
-            const path=root+"/contents/progress.json";
-            const remote=await api(path,null,true);
-            let state;
-            if (remote) {
-              if (remote.type!=="file" || !remote.sha || remote.encoding!=="base64" || remote.size>65536)
-                throw Error("Không thể xác minh progress.json. Đã dừng thao tác.");
-              state=readProgress(JSON.parse(atob(remote.content)));
-            }
-            if (action==="connect") {
-              owner=login;
-              base=remote?.sha;
-              status=remote ? "Đã kết nối. Bản trên GitHub có "+D.filter((_,i)=>state["d"+i]).length+" chương đã học. Chọn tải hoặc lưu." : "Đã kết nối. Chưa thấy progress.json. Chọn Lưu lên GitHub để tạo.";
-            } else if (action==="pull") {
-              if (!remote) throw Error("Chưa tìm thấy progress.json. Kiểm tra quyền đọc hoặc lưu từ thiết bị đầu tiên.");
-              if (route !== "9") throw Error("Mở lại Cài đặt để tải tiến độ.");
-              if (!confirm("Thay tiến độ trên máy bằng bản của "+owner+" trên GitHub? Nếu cần giữ bản cũ, hủy và xuất JSON trước.")) return;
-              s=state;
-              base=remote.sha;
-              save();
-              chromeUI();
-              status=persist ? "Đã tải tiến độ về máy." : "Chỉ giữ trong tab vì trình duyệt chặn lưu trữ.";
-            } else if (action==="push") {
-              if (base!==remote?.sha) throw Error("Bản trên GitHub đã thay đổi. Đã dừng ghi. Xuất JSON trên máy trước khi tải lại và đối chiếu.");
-              const content=snapshot(s);
-              if (remote && content===snapshot(state)) {
-                status="Tiến độ đã khớp. Không tạo commit mới."; return;
-              }
-              if (!confirm(remote ? "Thay progress.json trên GitHub bằng tiến độ máy này? Hai bản không tự gộp." : "Tạo progress.json trong kho riêng của "+owner+"?")) return;
-              const result=await api(path,{message:"Cập nhật tiến độ GitHub Mastery",content:btoa(content),sha:base});
-              base=result.content.sha;
-              status="Đã lưu lên GitHub lúc "+new Date().toLocaleTimeString("vi-VN")+".";
-            }
-          } catch(e) {
-            if (!owner) token="";
-            status=e instanceof TypeError || e.name==="TimeoutError" ? "Không xác nhận được kết quả. Kiểm tra mạng và file trên GitHub trước khi thử lại." :
-              e instanceof SyntaxError || e.name==="InvalidCharacterError" ? "progress.json không hợp lệ. Đã dừng thao tác." : e.message;
-          } finally {
-            busy=false;
-            update();
-            if (!$("#personal")) toast(status);
-          }
-        }
-        return {panel,run,disconnect};
-      })();
-      function restore(input) {
-        if (!input.files[0]) return;
-        input.files[0]
-          .text()
-          .then((t) => {
-            const r = readProgress(JSON.parse(t));
-            if (confirm("Thay thế tiến độ hiện tại bằng bản đã chọn?")) {
-              s = r;
-              save();
-              render();
-              toast("Đã nhập tiến độ");
-            }
-          })
-          .catch(() => toast("File tiến độ không hợp lệ"));
       }
       function downloadBook() {
         let el = document.documentElement.cloneNode(true);
@@ -2742,11 +2797,11 @@
               V[i] +
               " " +
               A.filter((x) => x[1] == i)
-                .map((x) => x[0])
+                .map((x) => x.join(" "))
                 .join(" ") +
               " " +
               L.filter((x) => x[0] == i).join(" ");
-            return norm(d.join(" ") + " " + extras).includes(q) ? item(i) : "";
+            return norm(d.join(" ") + " " + d[8].choices.map(x => x[1]).join(" ") + " " + extras).includes(q) ? item(i) : "";
           }).join("");
         $("#results").innerHTML =
           other + out || "<p>Chưa thấy kết quả. Thử “build” hoặc “repo”.</p>";

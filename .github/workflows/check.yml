@@ -1,0 +1,36 @@
+name: Kiểm tra GitHub Mastery
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Kiểm tra cú pháp JavaScript
+        run: |
+          for file in src/*.js scripts/*.mjs tests/*.cjs; do
+            node --check "$file"
+          done
+      - name: Build và đối chiếu HTML đã commit
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code -- index.html
+      - name: Kiểm thử tiến độ và nội dung
+        run: node --test tests/*.test.cjs
+      - name: Kiểm tra liên kết
+        run: node scripts/check-links.mjs
+      - name: Kiểm tra phiên bản Actions trong bài học
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check-actions.mjs

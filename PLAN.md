@@ -75,5 +75,5 @@ Chạy `node --test tests/progress.test.cjs` để kiểm tra chuyển đổi, x
 ### 3. Tích hợp
 
 - [x] Sửa src, chạy `node scripts/build.mjs` và `node --test tests/progress.test.cjs`.
-- [ ] Mở PR và chờ CI thành công.
-- [ ] Merge vào main.
+- [x] Mở [PR #1](https://github.com/MarcusTr98/github-mastery/pull/1) và xác nhận [CI thành công](https://github.com/MarcusTr98/github-mastery/actions/runs/51764661006).
+- [x] Merge vào main tại commit `cac455f`.
